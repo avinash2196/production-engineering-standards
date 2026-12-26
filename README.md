@@ -34,7 +34,7 @@ Requirements
 → Final Review
 ```
 
-Each Implementation Plan authorizes exactly one repository-changing milestone — never RED and GREEN together, and never more than one milestone. FOUNDATION when required, RED, GREEN, REFACTOR, and OTHER are each separate milestones and separate authorization boundaries. Completing one milestone does not automatically authorize the next.
+Each Implementation Plan authorizes exactly one repository-changing milestone. The one exception is a paired plan (`Decomposition: one pair, one plan`) for a small change: one Implementation Plan holds a RED and a GREEN part and is approved once, and RED is still executed and recorded before GREEN. FOUNDATION when required, RED, GREEN, REFACTOR, and OTHER are each separate milestones and separate authorization boundaries. Completing one milestone does not automatically authorize the next.
 
 When an API / External Contract is required, it is a CONTRACT milestone recorded in the Plan — the first milestone after Plan approval, before any FOUNDATION milestone. It has no Implementation Plan; the contract artifact is its reviewed deliverable. The approved Plan is the single source of truth for the complete development.
 

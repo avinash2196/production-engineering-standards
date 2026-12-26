@@ -24,6 +24,8 @@ Ask the `requirements-analysis` Business Intent questions first, in the same rou
 
 For a fix work item (`prompt-driven-development` Fix Work Items), the requirements are the defect, the expected behavior, and how to reproduce it. The approved requirements of the work item that holds the defect answer the Business Intent points they cover; cite them as `[Artifact: …]` and ask only the rest. Apply `requirements-analysis` Diagnosis Before a Fix and say which path (quick or diagnosis) was taken and why.
 
+When the request comes from a finding, or was noticed during another work item, give the out-of-scope notice (`prompt-driven-development` Fix Work Items) before the first question.
+
 Before finalizing, apply the `requirements-analysis` Operational Characteristics check: ask the user about each applicable characteristic that neither the user nor repository evidence has answered, and stop until answered. Record only answers given by the user or established by the repository, including explicit "not required" answers the user confirms. Never answer a characteristic yourself.
 
 Apply `requirements-analysis` Real-System Verification for each external system the work item calls, in the same round, and stop until question 1 is answered for each.

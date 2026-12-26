@@ -53,8 +53,11 @@ First read which milestone type the approved Implementation Plan declares (FOUND
 - execute only the approved changes; make no production behavior change — if one turns out to be needed, stop for replanning as RED and GREEN;
 - do not weaken or remove a test assertion without the same-coverage replacement the Implementation Plan approves;
 - before marking OTHER complete, verify every approved Acceptance / Completion Criterion, show the completion evidence against the baseline, and confirm the named preserved tests pass;
-- if a named input the approved plan requires from the user is not yet available, record the milestone in `Plan.md` Execution Status as `Waiting — <named input> from <who>`, change nothing else, and stop; resume on the same approved Implementation Plan once the input exists;
 - update only the corresponding execution/status information in `docs/.ai/<work-item>/Plan.md`, recording the OTHER milestone as completed with concise actual evidence.
+
+For any milestone type, if a named input or a manual check the approved plan requires is not yet available, record the milestone in `Plan.md` Execution Status as `Waiting — <named input> from <who>` (a manual check is named the same way), with the evidence so far, change nothing else, and stop. It resumes on the same approved Implementation Plan once the input exists.
+
+When it waits only for a manual check, the `Next:` line says what to check and gives the command that records it: `implement-approved-plan <work-item> <milestone> result: "…"`. That run needs the milestone to be `Waiting`. It applies no code. First confirm that the files still equal the approved plan's exact code; a difference stops it. Then record the result as given, with who ran the check and when, complete the milestone only if every Acceptance / Completion Criterion is now met, and update the plan's Human Review status. A failed check is a failed verification.
 
 For any milestone type: if verification fails, do not mark that milestone complete.
 

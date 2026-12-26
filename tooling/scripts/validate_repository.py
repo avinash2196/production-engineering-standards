@@ -916,6 +916,44 @@ def validate_real_verification(root: Path, errors: list[str]) -> None:
                     errors.append(f"{tree}/{rel}: missing real-verification rule '{token}'")
 
 
+# 0.16.4 (brief I): rules added after the Voice-Narration run, required in both tools.
+RUN_DEFECT_TOKENS = {
+    "command:prepare-pr": [
+        "`docs/.ai/<work-item>/PR-Draft.md`",
+        "commit with the draft's commit message, word for word",
+        "with the draft's title and body, word for word",
+        "Stop 2 never drafts or reviews again",
+        "never only \"considered\"",
+        "`not started yet — look again`",
+        "share it (`prepare-pr <work-item> share PR <number>`)",
+    ],
+    "command:implement-approved-plan": ["`implement-approved-plan <work-item> <milestone> result: \"…\"`"],
+    "skills/implementation-planning/SKILL.md": [
+        "**Guard check.**",
+        "Never delete a file or folder this run did not create",
+    ],
+    "skills/prompt-driven-development/execution.md": ["Cleanup removes only what this run created"],
+    "skills/prompt-driven-development/milestone-types.md": ["**Out-of-scope notice.**"],
+}
+
+
+def validate_run_defects(root: Path, errors: list[str]) -> None:
+    for key, tokens in RUN_DEFECT_TOKENS.items():
+        if key.startswith("command:"):
+            name = key.removeprefix("command:")
+            rels = [f"{env_rel}/{pattern.format(name=name)}" for env_rel, pattern in COMMAND_ENVIRONMENTS.items()]
+        else:
+            rels = [f"{tree}/{key}" for tree in (".github", ".claude")]
+        for rel in rels:
+            path = root / rel
+            if not path.is_file():
+                continue
+            text = path.read_text(encoding="utf-8")
+            for token in tokens:
+                if token not in text:
+                    errors.append(f"{rel}: missing run-defect rule '{token}'")
+
+
 def validate_review_rule_ids(root: Path, errors: list[str]) -> None:
     skill_root = root / ".github/skills"
     if not (skill_root / "code-quality/SKILL.md").exists():
@@ -957,6 +995,7 @@ VALIDATORS = [
     validate_pdd_contract,
     validate_no_code_change_bypass,
     validate_review_rule_ids,
+    validate_run_defects,
     validate_plugin_hooks,
     validate_command_routing,
     validate_real_verification,
