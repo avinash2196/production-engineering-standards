@@ -1,6 +1,6 @@
 # PDD Gap Fixes — November 2026 (batch F): large work, several work items, smaller skills
 
-Status: S7 shipped as 0.16.1. S1–S6 and S8–S10 target 0.17.0; Q1–Q13 are answered. The 0.17.0 change plan below was approved on 2026-12-26. S8 and S9 were added on 2026-12-26 at the user's request, and S10 (a point to stop) the same day.
+Status: S7 shipped as 0.16.1. S1–S6 and S8–S10 target 0.17.0; Q1–Q13 are answered. The 0.17.0 change plan below was approved and applied on 2026-12-26; trial pending. S8 and S9 were added on 2026-12-26 at the user's request, and S10 (a point to stop) the same day.
 
 ## Why this brief
 
@@ -120,7 +120,7 @@ Any command may still read another part when a rule it needs points there (for e
 
 ## 0.17.0 change plan: work items in parallel, lighter documents, a point to stop (S1–S6, S8–S10)
 
-Status: approved by the user on 2026-12-26 ("Approve the plan"); being applied on `release/0.17.0`.
+Status: approved by the user on 2026-12-26 ("Approve the plan"); applied for 0.17.0; trial pending.
 
 **Goal.** One large request becomes several work items that can run at the same time. Small fixes need shorter documents. Work ends when its approved criteria are met. No review or approval is removed, and RED still comes before GREEN.
 
@@ -229,16 +229,16 @@ Sources, read 2026-12-26: [Claude Code worktrees](https://code.claude.com/docs/e
 
 Expected words. The documents get shorter; the commands grow a little, because rules are added.
 
-| Loaded by | 0.16.4 | 0.17.0, at most |
-| --- | --- | --- |
-| `capture-requirements` | 5,889 | 6,250 |
-| `create-plan` | 10,256 | 10,650 |
-| `create-implementation-plan` | 11,488 | 11,900 |
-| `implement-approved-plan` | 5,745 | 6,000 |
-| `prepare-pr` | 5,955 | 6,400 |
-| `review-code`, Final Review | 9,166 | 9,650 |
-| `create-strategy` (new) | — | 7,200 |
-| Instruction template, every chat | 1,689 | 1,790 |
+| Loaded by | 0.16.4 | 0.17.0, at most | 0.17.0, measured |
+| --- | --- | --- | --- |
+| `capture-requirements` | 5,889 | 6,250 | 6,174 |
+| `create-plan` | 10,256 | 10,650 | 10,636 |
+| `create-implementation-plan` | 11,488 | 11,900 | 11,896 |
+| `implement-approved-plan` | 5,745 | 6,000 | 5,926 |
+| `prepare-pr` | 5,955 | 6,400 | 6,350 |
+| `review-code`, Final Review | 9,166 | 9,650 | 9,559 |
+| `create-strategy` (new) | — | 7,200 | 7,198 |
+| Instruction template, every chat | 1,689 | 1,790 | 1,742 |
 
 Each figure is the command, the PDD core and parts, and `requirements-analysis`, `implementation-planning` or `code-review` where it applies; other skills and templates are not counted. The PDD core must stay under 3,000 words (an existing test; now 2,901), so repeated wording in Fresh Context is shortened without changing a rule. If a figure is passed, the text is cut before the PR opens.
 
@@ -249,6 +249,11 @@ Expected effect on the Voice-Narration plans, estimated from the run record:
 | PM-1, tests only | 1,710 | about 300 to 500 |
 | PM-4, RED | 923 | about 520 |
 | PM-5, GREEN | 1,049 | about 250 |
+
+### Found while applying
+
+- `git worktree remove` refuses when there is unsaved work, but it deletes ignored files such as `.env` without asking (tried on Windows, 2026-12-26). `start` therefore lists them before a removal.
+- `git worktree add` gets `--no-track`, so that a new branch does not follow `main`.
 
 ### Tests
 
