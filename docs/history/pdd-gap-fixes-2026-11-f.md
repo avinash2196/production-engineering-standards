@@ -1,6 +1,6 @@
 # PDD Gap Fixes — November 2026 (batch F): large work, several work items, smaller skills
 
-Status: S7 shipped as 0.16.1. S1–S6 and S8–S10 target 0.17.0; Q1–Q13 are answered. The 0.17.0 change plan below waits for the user's approval, and nothing in it is applied. S8 and S9 were added on 2026-12-26 at the user's request, and S10 (a point to stop) the same day.
+Status: S7 shipped as 0.16.1. S1–S6 and S8–S10 target 0.17.0; Q1–Q13 are answered. The 0.17.0 change plan below was approved on 2026-12-26. S8 and S9 were added on 2026-12-26 at the user's request, and S10 (a point to stop) the same day.
 
 ## Why this brief
 
@@ -120,7 +120,7 @@ Any command may still read another part when a rule it needs points there (for e
 
 ## 0.17.0 change plan: work items in parallel, lighter documents, a point to stop (S1–S6, S8–S10)
 
-Status: awaiting the user's approval. Nothing below is applied.
+Status: approved by the user on 2026-12-26 ("Approve the plan"); being applied on `release/0.17.0`.
 
 **Goal.** One large request becomes several work items that can run at the same time. Small fixes need shorter documents. Work ends when its approved criteria are met. No review or approval is removed, and RED still comes before GREEN.
 
