@@ -6,11 +6,11 @@ Part of the `prompt-driven-development` skill (see its Parts table). Apply it to
 
 A strategy splits one large request into several work items (`requirements-analysis` Size Check). It is one reviewed artifact, `docs/.ai/strategies/<strategy>/Strategy.md`, built from `templates/Strategy.md`. Only the user approves it, in its Status section, before any of its work items starts. It authorizes no code: each work item still has its own requirements, Plan, contract, Implementation Plans, and Final Review, each with its own approval.
 
-- **Ownership.** Every requirement is owned by exactly one work item, and every work item owns at least one or is the integration work item. Keep the user's meaning (`requirements-analysis` Requirements Capture).
+- **Ownership.** Every requirement is owned by exactly one work item, and every work item owns at least one or is the integration work item.
 - **Architecture decisions.** Record the decisions that several work items share, such as service boundaries, data ownership, synchronous or asynchronous calls, broker, and authentication. The user makes each architecture decision: give the alternatives and a recommendation, ask, and wait. A decision that concerns one work item belongs in that work item.
 - **Repositories.** Name each repository by its remote URL or name, never by a folder on one computer. The strategy lives in the repository where `create-strategy` ran.
 - **No status.** The strategy stores no progress status. Progress is read from each work item's own artifacts.
-- **Changes.** A new work item needs a revised, approved strategy; so does a changed dependency, shared contract owner, or architecture decision. Say which started work items the change affects. A finding never adds a work item on its own (`SKILL.md` When Work Stops).
+- **Changes.** A new work item needs a revised, approved strategy; so does a changed dependency, shared contract owner, or architecture decision. Say which started work items the change affects.
 
 ## Split Levels
 

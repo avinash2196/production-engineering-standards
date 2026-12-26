@@ -52,7 +52,7 @@ The Implementation Plan must reflect the actual current repository state and inc
 - verification commands and expected milestone evidence demonstrating those criteria;
 - risks and explicit exclusions.
 
-Any expected or predicted milestone evidence stated in the Implementation Plan is a prediction, not proof — label it Expected / Predicted — Not Yet Verified. It becomes verified only when: (1) the milestone has actually been executed; (2) the stated verification commands/checks have actually been run; and (3) the resulting evidence supports the expected outcome. Running a verification command is not sufficient by itself if it fails or produces evidence that contradicts the expected outcome.
+Any expected or predicted milestone evidence stated in the Implementation Plan is a prediction, not proof — label it Expected / Predicted — Not Yet Verified. `implementation-planning` Implementation Plan Content says when it counts as verified.
 
 The artifact must contain enough proposed implementation detail for human code review before repository changes are applied. Proposed changes must be exact (the specific file and the specific change), not a restated intent such as "implement the feature" or "add test infrastructure."
 
@@ -89,7 +89,7 @@ Apply the `implementation-planning` skill's Pre-authorized Contingencies (a dedi
 
 Apply the `implementation-planning` skill's Review Summary and Plan Size rules (a grouped plan above about 500 lines stops and asks), and list the affected tests (`prompt-driven-development` Test Scope and Output). Apply its Planning-Time Dry Run and Pre-existing Failures rules: before stopping, report the dry-run result (or why none was run), and surface any failure found on the unmodified baseline as a question for the user instead of deciding how the criteria treat it. Cite evidence for every causal claim in the plan, and label an unestablished explanation as a hypothesis.
 
-Apply the `implementation-planning` skill's Exact Code rules, including Removed code, and before stopping check per file that complete content or a complete diff is present, contains no pseudocode or placeholder, matches the Proposed Changes list, and traces every dependency, plugin, and configuration setting it introduces. Do the check in full. The report gives one line that points to the plan's file list and dry run, and then only what was fixed, what is open, and what the user must decide.
+Apply the `implementation-planning` skill's Exact Code rules, including Removed code, and before stopping check per file that complete content or a complete diff is present, contains no pseudocode or placeholder, matches the Proposed Changes list, and traces every dependency, plugin, and configuration setting it introduces. The report gives one line that points to the plan's file list and dry run, and then only what was fixed, what is open, and what the user must decide.
 
 Follow the milestone's row in the Plan's Verification Environment (Plan Content Rule 14); if the repository shows it cannot work, stop and ask.
 

@@ -180,7 +180,7 @@ A check that fails on the unmodified baseline — a flaky or already-broken test
 
 An Implementation Plan is reviewed as the exact code that will be written. For every file in scope it contains the complete final content of a created file, and for a modified file either its complete final content or a complete unified diff covering every changed line with enough context to apply mechanically. Pseudocode, placeholders, ellipses, "unchanged" gaps, and partial fragments are not allowed for any code, test, configuration, or build file that will be written.
 
-**Removed code.** Code whose removal the approved `Plan.md` names may be listed instead of shown: file, name, and line range at a named commit, with the number of deleted lines per file. All new or changed code, including the lines around a removal, is still shown in full. The dry run applies the list and confirms the deleted-line count and that each name is gone. A removal `Plan.md` does not name is shown as a complete diff.
+**Removed code.** Code whose removal the approved `Plan.md` names may be listed instead of shown: file, name, and line range at a named commit, with the number of deleted lines per file. All new or changed code, including the lines around a removal, is still shown in full. The dry run applies the list and confirms the deleted-line count and that each name is gone.
 
 Path patterns — ignore rules, globs, and configured file or directory paths — must match only what they are intended to match; anchor a pattern to the repository root when it is meant for a root-level path.
 
