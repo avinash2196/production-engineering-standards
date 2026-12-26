@@ -1,6 +1,6 @@
 # PDD Gap Fixes — December 2026 (batch H): new-chat points give the command to paste
 
-Status: change plan approved by the user on 2026-12-25; applied for 0.16.3. The version in the manifests is not bumped yet. Trial pending.
+Status: change plan approved by the user on 2026-12-25; applied for 0.16.3. Trial pending.
 
 ## Evidence
 
