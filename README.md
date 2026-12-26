@@ -217,7 +217,7 @@ To update, run `claude plugin marketplace update pes-marketplace` and then `clau
 
 ## Prompt-Driven Development
 
-The repository preserves the controlled development lifecycle described above under "Core Development Lifecycle" — each milestone (optional FOUNDATION, RED, GREEN, optional REFACTOR) gets its own Implementation Plan and its own Human Review gate, and a capability or layer may need a sequence of several such milestones, as `Plan.md` defines.
+The repository preserves the controlled development lifecycle described above under "Core Development Lifecycle" — each milestone (optional FOUNDATION, RED, GREEN, optional REFACTOR) gets its own Implementation Plan and its own Human Review gate (a small change may use one paired plan for RED and GREEN, approved once and still executed in that order), and a capability or layer may need a sequence of several such milestones, as `Plan.md` defines.
 
 The separation matters because requirements, planning, contract definition, testing, implementation, and refactoring represent different authorization boundaries.
 

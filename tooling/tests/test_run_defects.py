@@ -114,6 +114,10 @@ class PairedPlanTest(RunDefectsTest):
                 self.assertNotIn("never RED and GREEN together", text, rel)
                 self.assertNotIn("one-milestone work item", text, rel)
 
+    def test_readme_overview_names_the_paired_plan(self):
+        line = next(x for x in read("README.md").splitlines() if x.startswith("The repository preserves the controlled"))
+        self.assertIn("a small change may use one paired plan for RED and GREEN", line)
+
     def test_docs_name_the_paired_plan(self):
         for rel in ["README.md", "docs/getting-started.md"]:
             text = read(rel)
