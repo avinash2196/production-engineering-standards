@@ -61,4 +61,4 @@ Do not fix the findings yourself.
 
 Repository edits are limited to review/documentation artifacts.
 
-`prepare-pr` stop 2 may also stage and commit the reviewed files, push the branch, and open a draft pull request, exactly as that command defines; it never changes their content.
+`prepare-pr` stop 1 writes its draft file, and stop 2 deletes it. `prepare-pr` stop 2 may also stage and commit the reviewed files, push the branch, and open a draft pull request, exactly as that command defines; it never changes their content.

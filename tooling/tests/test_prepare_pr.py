@@ -42,7 +42,7 @@ class PreparePrCommandTest(unittest.TestCase):
                 "**Work-item mode, `prepare-pr <work-item>`.**",
                 "**Branch mode, `prepare-pr` with no work item.**",
                 "Never after a RED milestone alone",
-                "**Stop 1 — review (`prepare-pr [<work-item>]`; writes nothing).**",
+                "**Stop 1 — review (`prepare-pr [<work-item>]`; writes only the draft).**",
                 "**Stop 2 — commit and pull request",
                 "on the user's word only",
                 "start a new chat for stop 2",

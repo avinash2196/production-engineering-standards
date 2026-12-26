@@ -34,7 +34,7 @@ Requirements
 → Final Review
 ```
 
-Each Implementation Plan authorizes exactly one repository-changing milestone — never RED and GREEN together, and never more than one milestone. FOUNDATION when required, RED, GREEN, REFACTOR, and OTHER are each separate milestones and separate authorization boundaries. Completing one milestone does not automatically authorize the next.
+Each Implementation Plan authorizes exactly one repository-changing milestone. The one exception is a paired plan (`Decomposition: one pair, one plan`) for a small change: one Implementation Plan holds a RED and a GREEN part and is approved once, and RED is still executed and recorded before GREEN. FOUNDATION when required, RED, GREEN, REFACTOR, and OTHER are each separate milestones and separate authorization boundaries. Completing one milestone does not automatically authorize the next.
 
 When an API / External Contract is required, it is a CONTRACT milestone recorded in the Plan — the first milestone after Plan approval, before any FOUNDATION milestone. It has no Implementation Plan; the contract artifact is its reviewed deliverable. The approved Plan is the single source of truth for the complete development.
 
@@ -217,7 +217,7 @@ To update, run `claude plugin marketplace update pes-marketplace` and then `clau
 
 ## Prompt-Driven Development
 
-The repository preserves the controlled development lifecycle described above under "Core Development Lifecycle" — each milestone (optional FOUNDATION, RED, GREEN, optional REFACTOR) gets its own Implementation Plan and its own Human Review gate, and a capability or layer may need a sequence of several such milestones, as `Plan.md` defines.
+The repository preserves the controlled development lifecycle described above under "Core Development Lifecycle" — each milestone (optional FOUNDATION, RED, GREEN, optional REFACTOR) gets its own Implementation Plan and its own Human Review gate (a small change may use one paired plan for RED and GREEN, approved once and still executed in that order), and a capability or layer may need a sequence of several such milestones, as `Plan.md` defines.
 
 The separation matters because requirements, planning, contract definition, testing, implementation, and refactoring represent different authorization boundaries.
 
