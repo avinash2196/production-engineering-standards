@@ -60,6 +60,7 @@ SKILL_MIRROR_ENVIRONMENTS = [".github/skills", ".claude/skills"]
 SKILL_SYNC_ALLOWED_DIVERGENCES: set[str] = set()
 
 REQUIRED_PDD_OPERATIONS = [
+    "create-strategy",
     "capture-requirements",
     "create-plan",
     "create-api-contract",
@@ -712,6 +713,7 @@ def validate_pdd_contract(root: Path, errors: list[str]) -> None:
             errors.append(f"missing required PDD prompt: {name}")
 
     required_templates = [
+        ".github/skills/prompt-driven-development/templates/Strategy.md",
         ".github/skills/prompt-driven-development/templates/Plan.md",
         ".github/skills/prompt-driven-development/templates/Final-Review.md",
         ".github/skills/prompt-driven-development/templates/application-copilot-instructions.md",
@@ -761,8 +763,11 @@ def validate_pdd_contract(root: Path, errors: list[str]) -> None:
 # demand. Every part exists in the Parts table, every section heading lives in
 # exactly one file, and each command names the parts it reads up front.
 PDD_SKILL_DIR = ".github/skills/prompt-driven-development"
-PDD_PARTS = ["milestone-types.md", "plan-rules.md", "execution.md", "final-review.md"]
+PDD_REVIEW_PARTS = {"milestone-types.md", "plan-rules.md", "execution.md", "final-review.md"}
+# strategy.md is read up front only by create-strategy (0.17.0).
+PDD_PARTS = ["milestone-types.md", "plan-rules.md", "execution.md", "final-review.md", "strategy.md"]
 PDD_PART_LOADS = {
+    "create-strategy": {"strategy.md"},
     "create-plan": {"milestone-types.md", "plan-rules.md"},
     "create-api-contract": {"plan-rules.md"},
     "create-implementation-plan": {"milestone-types.md", "execution.md"},
@@ -770,8 +775,8 @@ PDD_PART_LOADS = {
     "implement-approved-plan": {"execution.md"},
     "refactor-code": {"execution.md"},
     "prepare-pr": {"execution.md"},
-    "review-code": set(PDD_PARTS),
-    "review-production-readiness": set(PDD_PARTS),
+    "review-code": PDD_REVIEW_PARTS,
+    "review-production-readiness": PDD_REVIEW_PARTS,
 }
 SECTION_HEADING = re.compile(r"^#{2,3} .+$", re.MULTILINE)
 
@@ -964,12 +969,29 @@ LIGHTER_WORK_TOKENS = {
 }
 
 
+# 0.17.0 (brief F S1-S6): large requests as several reviewed, parallel work items.
+STRATEGY_TOKENS = {
+    "command:create-strategy": ["Do not approve the strategy yourself."],
+    "command:capture-requirements": ["`requirements-analysis` Size Check"],
+    "skills/requirements-analysis/SKILL.md": ["## Size Check", "more than about 15 requirements"],
+    "skills/prompt-driven-development/strategy.md": [
+        "Every requirement is owned by exactly one work item",
+        "Only the user approves it",
+        "The strategy stores no progress status.",
+    ],
+}
+
+
 def validate_run_defects(root: Path, errors: list[str]) -> None:
     _require_tokens(root, errors, RUN_DEFECT_TOKENS, "run-defect")
 
 
 def validate_lighter_work(root: Path, errors: list[str]) -> None:
     _require_tokens(root, errors, LIGHTER_WORK_TOKENS, "lighter-work")
+
+
+def validate_strategy(root: Path, errors: list[str]) -> None:
+    _require_tokens(root, errors, STRATEGY_TOKENS, "strategy")
 
 
 def _require_tokens(root: Path, errors: list[str], required: dict[str, list[str]], kind: str) -> None:
@@ -1032,6 +1054,7 @@ VALIDATORS = [
     validate_review_rule_ids,
     validate_run_defects,
     validate_lighter_work,
+    validate_strategy,
     validate_plugin_hooks,
     validate_command_routing,
     validate_real_verification,

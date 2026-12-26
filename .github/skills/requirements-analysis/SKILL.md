@@ -34,6 +34,14 @@ When writing or updating a requirements artifact:
 - **Check provenance before finalizing.** Confirm that every item has a source, every derived consequence was confirmed, every repository citation was verified against the current repository during this capture, and that no statement about the artifact as a whole (for example "nothing was inferred") is made unless it was checked.
 - **Check consistency before finalizing.** No two statements contradict each other, including product-level statements this work item relies on. Report each contradiction as a material unresolved decision.
 
+## Size Check
+
+Before any other question, check whether the request is too large for one work item. It is too large when it holds separate services, libraries, or repositories, or independently deliverable capabilities, or more than about 15 requirements. Then stop, show the proposed split with the reason for each part, and route it to `create-strategy`.
+
+- The user may keep one work item. Record that answer in the Clarification Log and continue.
+- Several small fixes in one repository are one work item, however many there are, unless another reason above applies.
+- Skip the check for a work item that an approved strategy lists.
+
 ## Business Intent
 
 Ask about the business before the technical scope, in the same single round. For each point below that the brief, the repository, and the product-level `docs/requirements.md` do not answer, ask:

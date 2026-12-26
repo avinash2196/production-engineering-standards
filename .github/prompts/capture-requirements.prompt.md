@@ -22,6 +22,10 @@ If a material unresolved decision exists, ask focused clarification questions an
 
 Inspect the repository before stating any repository fact or asking any question. Apply `requirements-analysis` Requirements Capture.
 
+Apply the `requirements-analysis` Size Check first. When the request is too large, show the split, write nothing, and end the report with `Next:` naming `create-strategy <strategy>`, or the user's word to keep one work item.
+
+For a work item of a strategy, apply `prompt-driven-development` Work Item of a Strategy before asking anything.
+
 Ask the `requirements-analysis` Business Intent questions first, in the same round as any other clarification: every point the brief, the repository, and the product-level requirements do not answer. Record the answers in Business Context and Scenarios.
 
 For a fix work item (`prompt-driven-development` Fix Work Items), the requirements are the defect, the expected behavior, and how to reproduce it. The approved requirements of the work item that holds the defect answer the Business Intent points they cover; cite them as `[Artifact: …]` and ask only the rest. Apply `requirements-analysis` Diagnosis Before a Fix and say which path (quick or diagnosis) was taken and why.

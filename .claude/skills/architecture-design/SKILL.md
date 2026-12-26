@@ -18,6 +18,8 @@ Evaluate:
 
 Read `references/capability-boundaries.md` when abstracting external infrastructure capabilities.
 
+Decisions shared by several work items are recorded in the strategy's `Strategy.md` and made by the user (`prompt-driven-development` Strategy Artifact); a decision for one work item stays in that work item.
+
 ## Dependency Direction
 
 | ID | Rule | Severity |
