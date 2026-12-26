@@ -23,6 +23,6 @@ End with a "Resolved decisions to record" list containing only decisions not yet
 
 - `Verdict: Ready for human approval` or `Verdict: Blocked`
 - blocking items, if any
-- `Next step:` the exact PDD command — `capture-requirements` while anything must be recorded or resolved, otherwise human approval of the requirements, then `create-plan <work-item>` in a new chat, written as the full command to paste.
+- `Next step:` the exact PDD command — `capture-requirements` while anything must be recorded or resolved, otherwise `approve requirements.md, then open a new chat and run: /production-engineering-standards:create-plan <work-item>` (without the prefix in drop-in use and in Copilot).
 
 Do not edit files.

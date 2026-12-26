@@ -27,7 +27,7 @@ Status: change plan approved by the user on 2026-12-25; applied for 0.16.3. Tria
 | --- | --- | --- |
 | `prompt-driven-development/SKILL.md` | Fresh Context: H-D1 replaces the suffix rule | 2,845 → 2,901 |
 | `capture-requirements` | `Next:` line gives the command to paste | 511 → 522 |
-| `review-requirements` | `Next step:` names the new chat | 333 → 345 |
+| `review-requirements` | `Next step:` gives the same command to paste | 333 → 346 |
 | `prepare-pr` | Unclear `(new chat)` removed | 873 → 871 |
 | `templates/application-claude-instructions.md` | PDD Workflow: new-chat paragraph | 1,559 → 1,618 |
 | `templates/application-copilot-instructions.md` | PDD Workflow: new-chat paragraph, per command | 1,516 → 1,568 |

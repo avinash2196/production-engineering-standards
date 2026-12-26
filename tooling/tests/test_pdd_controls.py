@@ -1336,8 +1336,8 @@ class Release015ControlsTest(unittest.TestCase):
         # Brief H (0.16.3): a "(new chat)" suffix was easy to skip.
         for tree, path in ((".github", "prompts/{}.prompt.md"), (".claude", "commands/{}.md")):
             command = lambda name: self._read(f"{tree}/{path.format(name)}")
-            self.assertIn("then open a new chat and run: /production-engineering-standards:create-plan <work-item>`", command("capture-requirements"), tree)
-            self.assertIn("`create-plan <work-item>` in a new chat, written as the full command to paste", command("review-requirements"), tree)
+            for name in ("capture-requirements", "review-requirements"):
+                self.assertIn("approve requirements.md, then open a new chat and run: /production-engineering-standards:create-plan <work-item>` (without the prefix in drop-in use and in Copilot)", command(name), (tree, name))
             self.assertNotIn("(new chat)", command("prepare-pr"), tree)
             for tool, points in (
                 ("claude", "after the requirements are approved and after each executed GREEN, OTHER, or REFACTOR milestone"),
