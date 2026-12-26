@@ -53,7 +53,7 @@ Requirements
 
 A failing test is not automatically RED: if the test itself is wrong and production behavior is correct, the work is OTHER; if a correct existing test exposes missing behavior, that test is the RED evidence and RED changes no file. When the requirements do not settle which side is wrong, ask and stop.
 
-Each Implementation Plan authorizes exactly one repository-changing milestone — never RED and GREEN together, and never more than one milestone. FOUNDATION when required, RED, GREEN, REFACTOR, and OTHER are each separate milestones and separate authorization boundaries.
+Each Implementation Plan authorizes exactly one repository-changing milestone. The one exception is a paired plan (`Decomposition: one pair, one plan`) for a small change: one Implementation Plan holds a RED and a GREEN part and is approved once, and RED is still executed and recorded before GREEN. FOUNDATION when required, RED, GREEN, REFACTOR, and OTHER are each separate milestones and separate authorization boundaries.
 
 When an API / External Contract is required, it is a CONTRACT milestone recorded in the Plan: the first milestone after Plan approval, before any FOUNDATION, RED, GREEN, REFACTOR, or OTHER milestone. It changes no executable artifact and has no Implementation Plan; the contract artifact itself is the human-reviewed deliverable. A changed contract starts from the verified current contract and defines only the approved changes.
 
@@ -61,7 +61,7 @@ Completion of one milestone does not authorize the next.
 
 Start a new chat after the requirements are approved and after each executed GREEN, OTHER, or REFACTOR milestone; the artifacts hold all the state. At these points, record any approval, give the user the exact command to paste into the new chat, and stop. Never suggest staying in the same chat; continue there only when the user asks to.
 
-How many milestones this work needs is decided in the Plan: as few as keep each Implementation Plan reviewable as exact code. One cohesive behavior change uses one RED milestone / GREEN milestone pair. The Plan records `Decomposition: one pair` or `Split: <reason>` (a separate engineering decision, size, independent capabilities, different risk, ordering, or different verification setup); a layer is a reason only when it carries its own engineering decision, and nothing is split mechanically by class, file, or layer habit. Fewer milestones never removes a review gate. Do not mechanically create one milestone per class — but when the layers of complex requirements each carry a separate engineering decision, create a separate RED milestone and GREEN milestone for each layer, as defined by the `prompt-driven-development` skill's Adaptive Milestone Decomposition.
+How many milestones this work needs is decided in the Plan: as few as keep each Implementation Plan reviewable as exact code. One cohesive behavior change uses one RED milestone / GREEN milestone pair. The Plan records `Decomposition: one pair`, `Decomposition: one pair, one plan`, `Decomposition: one milestone`, or `Split: <reason>` (a separate engineering decision, size, independent capabilities, different risk, ordering, or different verification setup); a layer is a reason only when it carries its own engineering decision, and nothing is split mechanically by class, file, or layer habit. Fewer milestones never removes a review gate. Do not mechanically create one milestone per class — but when the layers of complex requirements each carry a separate engineering decision, create a separate RED milestone and GREEN milestone for each layer, as defined by the `prompt-driven-development` skill's Adaptive Milestone Decomposition.
 
 ## No Code Change Without Approval
 
@@ -90,8 +90,8 @@ Use the `production-engineering-standards` commands for PDD work, each with the 
 | The request is | Route |
 | --- | --- |
 | New work, or a change to behavior | `capture-requirements <work-item>`, then each report's `Next:` line. |
-| Continuing work | First list the `docs/.ai/*/Plan.md` files with Pending milestones, and the `docs/.ai/*/Final-Review.md` files whose User Decision is empty, and ask which work item this is. Then run the command for that work item's next step. |
-| A defect in finished work, or an accepted Final Review finding | A fix work item with one milestone: `capture-requirements <fix-work-item>` with the defect, the expected behavior, and how to reproduce it. |
+| Continuing work | First list the `docs/.ai/*/Plan.md` files with Pending milestones, and the `docs/.ai/*/Final-Review.md` files whose User Decision is empty, and ask which work item this is. Then run the command for that work item's next step. When a milestone is `Waiting` for a manual check, that is `implement-approved-plan <work-item> <milestone> result: "…"`. |
+| A defect in finished work, or an accepted Final Review finding | A fix work item with the fewest milestones: a RED and GREEN pair in one plan when behavior changes, otherwise one OTHER milestone. Run `capture-requirements <fix-work-item>` with the defect, the expected behavior, and how to reproduce it. |
 | Review, readiness, architecture | `review-code`, `review-production-readiness`, `review-architecture`. |
 | Commit and pull request | `prepare-pr <work-item>` after a finished milestone; `prepare-pr` with no work item for work done outside PDD. |
 
@@ -101,7 +101,7 @@ When no command covers the request, say so, name the closest command, and ask. W
 - edit documentation outside executable artifacts;
 - run commands the user asks for.
 
-Never write your own requirements, Plan, Implementation Plan, or approval in place of a command's artifact. Never create status or summary files; progress and verification live only in `Plan.md` Execution Status. Any change to code, tests, configuration, or dependencies still needs an approved Implementation Plan, so route it through a one-milestone work item.
+Never write your own requirements, Plan, Implementation Plan, or approval in place of a command's artifact. Never create status or summary files; progress and verification live only in `Plan.md` Execution Status. Any change to code, tests, configuration, or dependencies still needs an approved Implementation Plan, so route it through a work item with the fewest milestones.
 
 ## Planning Artifacts
 

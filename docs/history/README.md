@@ -12,5 +12,6 @@ Gap briefs record what real PDD runs showed about the plugin, and the fixes that
 | [pdd-gap-fixes-2026-11-f.md](pdd-gap-fixes-2026-11-f.md) | S7 applied in 0.16.1; S1–S6 decided, S8 proposed, none applied (large work as several work items, parallel runs, smaller skills, lighter documents for small fixes) | 0.16.1 (skill split), 0.17.0 |
 | [pdd-gap-fixes-2026-11-g.md](pdd-gap-fixes-2026-11-g.md) | Applied; trial pending (real verification, light dry runs, fix escalation) | 0.16.2 |
 | [pdd-gap-fixes-2026-12-h.md](pdd-gap-fixes-2026-12-h.md) | Applied; trial pending (new-chat points give the command to paste) | 0.16.3 |
+| [pdd-gap-fixes-2026-12-i.md](pdd-gap-fixes-2026-12-i.md) | Applied; trial pending (approved PR text published unchanged, cleanup limits, guard check, recording a manual check) | 0.16.4 |
 
 Each finding is classified as **Plugin** (the plugin text was missing or unclear, so it gets a fix) or **Model** (the plugin already stated the rule and the model broke it, so there is no change). Project names in the briefs identify the evidence runs only. They are never plugin rules.

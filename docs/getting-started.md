@@ -203,7 +203,7 @@ For an OTHER milestone:
 4. verify the completion evidence against the baseline and that the preserved tests pass
 
 
-Each milestone the Plan defines runs this flow on its own — a separate Implementation Plan per milestone, never one Implementation Plan covering more than one milestone. FOUNDATION, RED, GREEN, REFACTOR, and OTHER are each their own milestone — there is no containing milestone that runs more than one of these itself. A capability or layer that needs several of these gets a separate milestone entry, and a separate run of this flow, for each.
+Each milestone the Plan defines runs this flow on its own — a separate Implementation Plan per milestone. The one exception is a paired plan (`Decomposition: one pair, one plan`) for a small change: one Implementation Plan holds a RED and a GREEN part and is approved once, and RED is still executed and recorded before GREEN. FOUNDATION, RED, GREEN, REFACTOR, and OTHER are each their own milestone — there is no containing milestone that runs more than one of these itself. A capability or layer that needs several of these gets a separate milestone entry, and a separate run of this flow, for each.
 
 For a FOUNDATION milestone (only when `Plan.md` records one as genuinely required):
 
@@ -234,7 +234,7 @@ For an optional REFACTOR milestone (only when justified):
 3. `/refactor-code`
 4. verify the system remains GREEN
 
-Run this flow once per milestone, in the sequence `Plan.md` defines — for example FOUNDATION → RED → GREEN → optional REFACTOR for one capability, or Persistence RED → Persistence GREEN → Service RED → Service GREEN → ... across several. After each GREEN milestone, and after each single FOUNDATION, OTHER, or REFACTOR milestone, run `/prepare-pr <work-item>`. It reviews the diff against the executed plans, runs the full suite once unless a full run is recorded for the current commit, and drafts the commit message and PR body; it writes nothing. When you are satisfied, say go: `/prepare-pr <work-item> go <digest>` commits exactly the reviewed files with `docs/.ai/<work-item>/`, records the commit in `Plan.md`, and opens a draft pull request. It never merges. Run `/prepare-pr` with no work item for work done outside PDD. After every milestone for the feature is complete, proceed to Final Review.
+Run this flow once per milestone, in the sequence `Plan.md` defines — for example FOUNDATION → RED → GREEN → optional REFACTOR for one capability, or Persistence RED → Persistence GREEN → Service RED → Service GREEN → ... across several. After each GREEN milestone, and after each single FOUNDATION, OTHER, or REFACTOR milestone, run `/prepare-pr <work-item>`. It reviews the diff against the executed plans, runs the full suite once unless a full run is recorded for the current commit, and saves a draft of the commit message, PR title, and PR body; it writes nothing else. When you are satisfied, say go, and that text is published unchanged: `/prepare-pr <work-item> go <digest>` commits exactly the reviewed files with `docs/.ai/<work-item>/`, records the commit in `Plan.md`, and opens a draft pull request. It never merges. Run `/prepare-pr` with no work item for work done outside PDD. After every milestone for the feature is complete, proceed to Final Review.
 
 The important control is not the command names.
 

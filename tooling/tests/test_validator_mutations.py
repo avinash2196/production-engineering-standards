@@ -481,6 +481,22 @@ class PluginHooksTest(ValidatorMutationTestCase):
         )
         self.assert_error_containing("missing real-verification rule '14. **Verification per milestone.**'")
 
+    def test_copilot_prepare_pr_without_the_approved_draft_fails(self):
+        self._replace(
+            ".github/prompts/prepare-pr.prompt.md",
+            "commit with the draft's commit message, word for word",
+            "commit with a new message",
+        )
+        self.assert_error_containing(".github/prompts/prepare-pr.prompt.md: missing run-defect rule")
+
+    def test_cleanup_limit_removed_fails(self):
+        self._replace(
+            ".claude/skills/implementation-planning/SKILL.md",
+            "Never delete a file or folder this run did not create",
+            "Delete temporary files",
+        )
+        self.assert_error_containing("missing run-defect rule 'Never delete a file or folder")
+
     def test_missing_pdd_part_fails(self):
         (self.repo / ".github/skills/prompt-driven-development/plan-rules.md").unlink()
         self.assert_error_containing("plan-rules.md: missing PDD skill part")

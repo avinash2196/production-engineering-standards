@@ -53,7 +53,7 @@ class CommandRoutingTest(unittest.TestCase):
             "| New work, or a change to behavior | `capture-requirements <work-item>`",
             "First list the `docs/.ai/*/Plan.md` files with Pending milestones",
             "the `docs/.ai/*/Final-Review.md` files whose User Decision is empty",
-            "A fix work item with one milestone",
+            "A fix work item with the fewest milestones",
             "`prepare-pr <work-item>` after a finished milestone",
             "When no command covers the request, say so, name the closest command, and ask.",
             "Never create status or summary files",
