@@ -23,6 +23,6 @@ End with a "Resolved decisions to record" list containing only decisions not yet
 
 - `Verdict: Ready for human approval` or `Verdict: Blocked`
 - blocking items, if any
-- `Next step:` the exact PDD command — `capture-requirements` while anything must be recorded or resolved, otherwise human approval of the requirements, then `create-plan`.
+- `Next step:` the exact PDD command — `capture-requirements` while anything must be recorded or resolved, otherwise human approval of the requirements, then `create-plan <work-item>` in a new chat, written as the full command to paste.
 
 Do not edit files.

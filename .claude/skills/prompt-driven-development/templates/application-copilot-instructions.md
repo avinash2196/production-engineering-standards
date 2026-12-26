@@ -59,6 +59,8 @@ When an API / External Contract is required, it is a CONTRACT milestone recorded
 
 Completion of one milestone does not authorize the next.
 
+Start a new chat for each planning, execution, or review command; the artifacts hold all the state. At these points, record any approval, give the user the exact command to paste into the new chat, and stop. Never suggest staying in the same chat; continue there only when the user asks to.
+
 How many milestones this work needs is decided in the Plan: as few as keep each Implementation Plan reviewable as exact code. One cohesive behavior change uses one RED milestone / GREEN milestone pair. The Plan records `Decomposition: one pair` or `Split: <reason>` (a separate engineering decision, size, independent capabilities, different risk, ordering, or different verification setup); a layer is a reason only when it carries its own engineering decision, and nothing is split mechanically by class, file, or layer habit. Fewer milestones never removes a review gate. Do not mechanically create one milestone per class — but when the layers of complex requirements each carry a separate engineering decision, create a separate RED milestone and GREEN milestone for each layer, as defined by the `prompt-driven-development` skill's Adaptive Milestone Decomposition.
 
 ## No Code Change Without Approval

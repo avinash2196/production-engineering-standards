@@ -40,4 +40,4 @@ The main conversation runs stop 2 only when the user says go in a new message; a
 4. Push the branch and open the pull request against the default branch as a draft, unless the user asked otherwise. When pushing or opening it is not possible here, report the commands and the PR body for the user to run.
 5. Never merge, force-push, amend, rebase, skip hooks, or commit to the default branch.
 
-Report the commit hashes and the PR link, then `Next:`: review the draft PR, then the next milestone's command from `Plan.md`, or `review-code <work-item>` for the Final Review when every milestone is complete (new chat).
+Report the commit hashes and the PR link, then `Next:`: review the draft PR, then the next milestone's command from `Plan.md`, or `review-code <work-item>` for the Final Review when every milestone is complete.
