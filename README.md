@@ -69,7 +69,7 @@ Then, inside your application repository, generate the instruction file once. It
 /setup-copilot-instructions    Copilot     → .github/copilot-instructions.md
 ```
 
-Next, run one work item end to end. Start every phase with a command and the work-item name; a chat asked only to "use PDD" improvises its own files and none of the plugin's rules apply. In Claude Code, the installed commands carry the `/production-engineering-standards:` prefix, which is left out below. Each command stops for your review:
+Next, run one work item end to end (for a large request, see [Large requests](#large-requests)). Start every phase with a command and the work-item name; a chat asked only to "use PDD" improvises its own files and none of the plugin's rules apply. In Claude Code, the installed commands carry the `/production-engineering-standards:` prefix, which is left out below. Each command stops for your review:
 
 ```text
 /capture-requirements order-cancellation    → docs/.ai/order-cancellation/requirements.md
@@ -85,11 +85,23 @@ Next, run one work item end to end. Start every phase with a command and the wor
 
 Repeat `create-implementation-plan`, the matching execution command, and `prepare-pr` for each milestone in `Plan.md`. `prepare-pr` without a work item reviews work done outside PDD on the current branch. Each report ends with a `Next:` line naming the step that follows; when that step needs a new chat, the line gives the command to paste into it. In Copilot, run each command after `capture-requirements` in a new chat. Approve each artifact when you are satisfied with it. The approval is written into the artifact before work continues. See [Getting Started](docs/getting-started.md) for the full flow.
 
+### Large requests
+
+When a request holds several services, libraries, repositories, or separate capabilities, or more than about 15 requirements, split it first:
+
+```text
+/create-strategy shop-rebuild              → docs/.ai/strategies/shop-rebuild/Strategy.md
+/prepare-pr strategy shop-rebuild          after your approval: a documents-only PR that you merge
+/create-strategy shop-rebuild start        shows what is ready; on your word, one worktree per work item
+```
+
+`Strategy.md` lists the work items, what each owns, their order, the shared contracts, and the architecture decisions you made. Work items that do not depend on each other then run in parallel, each in its own worktree and chat, with its own requirements, Plan, approvals, and Final Review. See [Getting Started](docs/getting-started.md#13-run-a-large-request-as-several-work-items).
+
 ## Current Limitations
 
 This is a 0.x release. Rules and templates may still change between minor versions.
 
-- **Tested scope.** The workflow has been run end to end on single-service work items in one repository, covering Java/Spring Boot and Python/FastAPI, including an LLM-backed service. Work items that span several services or repositories are not yet validated. That includes product requirements shared across repositories and ordering between them.
+- **Tested scope.** The workflow has been run end to end on single-service work items in one repository, covering Java/Spring Boot and Python/FastAPI, including an LLM-backed service. Strategies, parallel work items, and work that spans several services or repositories are not yet validated in a real project. That includes product requirements shared across repositories and ordering between them.
 - **Contracts.** The contract template covers HTTP, message or stream (for example WebSocket or events), and RPC interfaces. Only the HTTP form has been used in a full run so far.
 - **Approvals.** Only you approve, one artifact at a time, and the approval is written into the artifact. Delegated or blanket approval ("approve everything on my behalf") is not accepted.
 - **Fresh context.** In Claude Code, commands that work from artifacts run in a fresh context with their role agent (`context: fork`, bound to the namespaced agent such as `production-engineering-standards:planner`; drop-in use falls back to `general-purpose`). In Copilot they run inline in the main conversation, because Copilot CLI subagents cannot yet write files. In Copilot, start a new chat for each planning, execution, or review command. In both tools, start a new chat after the requirements are approved and after each executed GREEN, OTHER, or REFACTOR milestone, so a long work item never runs in one growing conversation.
@@ -321,6 +333,7 @@ docs/.ai/<work-item>/Plan.md
 docs/.ai/<work-item>/<API-or-external-contract>.md
 docs/.ai/<work-item>/NNN_Implementation_Plan_<Milestone>.md
 docs/.ai/<work-item>/Final-Review.md
+docs/.ai/strategies/<strategy>/Strategy.md (large requests)
 source code
 tests
 build configuration

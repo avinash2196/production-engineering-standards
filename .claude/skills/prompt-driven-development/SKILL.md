@@ -46,7 +46,7 @@ This core holds the rules every PDD command needs. The other sections are in fil
 | `plan-rules.md` | Plan Content Rules, Changed Contracts | `create-plan`, `create-api-contract`, Final Reviews |
 | `execution.md` | Implementation Plan, Test Scope and Output, Plan Integrity, Plan Progress | `create-implementation-plan`, `generate-tests`, `implement-approved-plan`, `refactor-code`, `prepare-pr`, Final Reviews |
 | `final-review.md` | Final Review Authority | `review-code`, `review-production-readiness` |
-| `strategy.md` | Strategy Artifact, Split Levels, Dependencies and Parallel Work, Work Item of a Strategy | `create-strategy`; others only for a strategy's work item |
+| `strategy.md` | Strategy Artifact, Split Levels, Dependencies and Parallel Work, Starting Parallel Work, Work Item of a Strategy | `create-strategy`; others only for a strategy's work item |
 
 A command reads another part whenever a rule it applies points there (for example a Plan Content Rule number).
 
@@ -66,7 +66,7 @@ A new project normally needs CONTRACT (when it exposes a contract), FOUNDATION (
 
 ## Work-Item Folders
 
-Every piece of work — the initial build of a new project and every later enhancement or fix — is a work item with its own folder, so new and existing projects use the same structure:
+Every piece of work — the initial build of a new project and every later enhancement or fix — is a work item with its own folder:
 
 ```
 docs/.ai/<work-item>/
@@ -111,7 +111,7 @@ Approval is read only from the artifact. Before any execution command changes a 
 
 After verified execution, update that same Human Review status to executed, point to the evidence recorded in `Plan.md`, and leave no stale status text. A paired plan after RED only records `RED executed — see Plan.md; GREEN approved, not yet executed`; the GREEN step needs no new approval, and the plan becomes `Executed` after GREEN.
 
-The same rule applies to every artifact a command builds on: the requirements before a Plan, the Plan before a contract or Implementation Plan, the contract before the milestones that depend on it. Each records its approval in its own Status section, written there by the main conversation at the user's word; a contract's approval also marks its CONTRACT milestone complete in `Plan.md` Execution Status, pointing to the contract. Before working, a command reads its predecessor's recorded status and cites the artifact, never the conversation. A revised artifact returns to awaiting review. If no approval is recorded, ask and stop.
+The same rule applies to every artifact a command builds on: the requirements before a Plan, the Plan before a contract or Implementation Plan, the contract before the milestones that depend on it. Each records its approval in its own Status section, written there by the main conversation at the user's word; a contract's approval also marks its CONTRACT milestone complete in `Plan.md` Execution Status, pointing to the contract. Before working, a command reads its predecessor's recorded status and cites the artifact, never the conversation. A revised artifact returns to awaiting review.
 
 ### Fresh Context
 

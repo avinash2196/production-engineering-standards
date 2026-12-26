@@ -1,6 +1,6 @@
 ---
 description: "Review a finished milestone or branch, draft its commit and PR, and on the user's go commit and open a draft PR."
-argument-hint: "work item (omit for branch mode); then `go` after the review"
+argument-hint: "work item, or `strategy <strategy>` (omit for branch mode); then `go` after the review"
 agent: "code-reviewer"
 tools:
   - read
@@ -15,8 +15,10 @@ Apply `code-review`, `code-quality`, `prompt-driven-development` with its `execu
 
 **Modes.**
 
-- **Work-item mode, `prepare-pr <work-item>`.** Runs after a RED/GREEN pair's GREEN milestone, or after a single FOUNDATION, OTHER, or REFACTOR milestone, as recorded in `docs/.ai/<work-item>/Plan.md` Execution Status. Never after a RED milestone alone, whose tests fail by design. Otherwise stop with `Blocked — <reason>`.
+- **Work-item mode, `prepare-pr <work-item>`.** Runs after a RED/GREEN pair's GREEN milestone, or after a single FOUNDATION, OTHER, or REFACTOR milestone, as recorded in `docs/.ai/<work-item>/Plan.md` Execution Status. Never after a RED milestone alone, whose tests fail by design. It may also be a documents-only run (below). Otherwise stop with `Blocked — <reason>`.
 - **Branch mode, `prepare-pr` with no work item.** For work done outside a PDD milestone. Skip the Implementation Plan and contract checks; score each change unrelated to the rest of the branch Medium (RV2 outside PDD).
+
+- **Documents-only run.** `prepare-pr strategy <strategy>`, or `prepare-pr <work-item>` when nothing but its documents changed. It publishes only an approved strategy, an approved contract with its approved requirements and Plan, or a Final Review with the user's decision. Any other changed file stops it with `Blocked — <file>`. It has the same draft, digest, and go as every run, with the strategy's folder in place of the work item's where it applies. Instead of stop 1 steps 2 to 4, confirm that each document records its approval or decision and contradicts no other. It runs no test suite and adds no `Committed as` entry. After the merge, a work item brings the default branch into its branch before its next milestone.
 
 If the current branch is the repository's default branch, stop with `Blocked — create a branch first`.
 
@@ -43,4 +45,4 @@ The main conversation runs stop 2 only when the user says go in a new message; a
 5. After the push, read the pull request's checks once and report them as passed, failed, running, or `not started yet — look again`. Say that there are no checks only when the repository has no CI configuration. Never poll.
 6. Never merge, force-push, amend, rebase, skip hooks, or commit to the default branch.
 
-Report the commit hashes and the PR link, then `Next:`: review the draft PR, then the next milestone's command from `Plan.md`, or `review-code <work-item>` for the Final Review when every milestone is complete.
+Report the commit hashes and the PR link, then `Next:`: review the draft PR, then, after a documents-only run of a strategy or a shared contract, merge it and run `create-strategy <strategy> start`; otherwise the next milestone's command from `Plan.md`, or `review-code <work-item>` for the Final Review when every milestone is complete.

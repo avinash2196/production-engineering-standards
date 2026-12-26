@@ -32,9 +32,24 @@ A dependency names the other work item and its kind:
 
 Dependencies never form a circle; two work items that need each other's contract depend on the contracts only, and each contract has one owner. Two work items are in one parallel group only when neither needs the other and each does not change the same files, database schema, or shared test resource (such as a port or test database) as the other.
 
-**Shared contracts.** Each contract between work items has one owner, which delivers it as its CONTRACT milestone. Consumers never write their own version.
+**Shared contracts.** Each contract between work items has one owner, which delivers it as its CONTRACT milestone. Consumers never write their own version. After the user approves it, `prepare-pr <work-item>` drafts a documents-only pull request, and the consumers may start once the user has merged it. An amended shared contract goes the same way; the report names every consumer.
 
 **Integration.** When work items call or exchange data with each other, the last row is an integration work item that tests them together and depends on the `code` of all of them. When the parts are independent, or the user does not want it, record the reason under Integration instead.
+
+## Starting Parallel Work
+
+`create-strategy <strategy> start` shows where every work item stands and, on the user's word, prepares a worktree for each one that is ready.
+
+1. **Check the strategy.** It must be approved and merged into the default branch. Otherwise stop with `Next: prepare-pr strategy <strategy>`.
+2. **Read each work item's state** from the default branch of its repository, after `git fetch`. Work-item branches and worktrees are read only to show progress. Ask the user where the clone of another repository is; do not write that folder into the strategy. When a repository or artifact cannot be read, ask the user; never guess.
+   - **done**: its Final Review with the user's decision, and its code, are merged.
+   - **running**: its branch or worktree exists, or its requirements are merged.
+   - **ready**: not started, and every dependency is met (Dependencies and Parallel Work).
+   - **waiting**: not started; name each open dependency and what is missing.
+3. **Report** one table with work item, repository, state, and what it waits for, and ask which ready work items to start. Create nothing before the user says which work items to start.
+4. **Create** for each chosen work item, from the main checkout of its repository (the first entry of `git worktree list`): `git worktree add --no-track -b <work-item> ../<repository>-worktrees/<work-item> origin/<default branch>`. When the branch or the folder already exists, create nothing for it and say so. Never commit, push, or change a file.
+5. **Hand over** for each one: the folder, how to open it, and the first command, `capture-requirements <work-item>`, with the strategy's name, and its repository and merged commit when it is another one. Use one chat per work item: open the folder in the editor or app, or run `claude` or `copilot` in it. In Copilot, every later command of that work item also gets a new chat in that folder. Say that local files such as `.env` and installed packages are not in a new worktree.
+6. **Remove** a worktree only when its work item is done, and only on the user's word: `git worktree remove <folder>`. Git refuses when there is unsaved work, but it deletes ignored files such as `.env` without asking, so first list them (`git status --short --ignored`) and tell the user. Never use `--force` and never delete a branch.
 
 ## Work Item of a Strategy
 

@@ -35,6 +35,8 @@ Do not create production code, tests, controllers, services, repositories, datab
 
 Do not approve the contract yourself. The user's approval is recorded in the contract's Contract Review Status, and the CONTRACT milestone is marked complete in `Plan.md` Execution Status, pointing to the contract (`prompt-driven-development` Approval Status); nothing else in `Plan.md` changes.
 
+For a shared contract of a strategy (`prompt-driven-development` Work Item of a Strategy), list the consumers that wait for it, cover every decision the strategy says it must settle, and end with `Next: approve the contract, then prepare-pr <work-item>`.
+
 Use the `api-design` skill's `templates/API-Contract.md` structure and answer every applicable Contract Completeness question from the approved requirements, the approved Plan, or the task prompt. Project-specific choices come only from those sources; this command stays project-neutral.
 
 When the Plan records that this CONTRACT milestone changes an existing contract, follow `prompt-driven-development` Changed Contracts: start from the verified current contract, carry its unchanged content over, apply only the approved changes, and fill in the template's Baseline and Changes in This Work Item sections. If the baseline diverges from the repository or a published contract, stop and surface the divergence for human review.

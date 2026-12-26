@@ -971,13 +971,16 @@ LIGHTER_WORK_TOKENS = {
 
 # 0.17.0 (brief F S1-S6): large requests as several reviewed, parallel work items.
 STRATEGY_TOKENS = {
-    "command:create-strategy": ["Do not approve the strategy yourself."],
+    "command:create-strategy": ["Do not approve the strategy yourself.", "`prompt-driven-development` Starting Parallel Work"],
+    "command:prepare-pr": ["**Documents-only run.**", "Any other changed file stops it"],
     "command:capture-requirements": ["`requirements-analysis` Size Check"],
     "skills/requirements-analysis/SKILL.md": ["## Size Check", "more than about 15 requirements"],
     "skills/prompt-driven-development/strategy.md": [
         "Every requirement is owned by exactly one work item",
         "Only the user approves it",
         "The strategy stores no progress status.",
+        "Create nothing before the user says which work items to start.",
+        "Never use `--force` and never delete a branch.",
     ],
 }
 
