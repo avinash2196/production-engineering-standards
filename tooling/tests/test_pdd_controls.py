@@ -1323,11 +1323,30 @@ class Release015ControlsTest(unittest.TestCase):
         self.assertIn("closes with one `Next:` line", skill)
         self.assertIn("In Copilot, run each fresh-context command above in a new chat.", skill)
         self.assertIn("start a new chat after the requirements are approved and after each executed GREEN, OTHER, or REFACTOR milestone", skill)
-        self.assertIn("ends with `(new chat)`", skill)
+        self.assertIn("When the next command needs a new chat, the `Next:` line says so and gives the full command to paste", skill)
+        self.assertIn("then open a new chat and run: /production-engineering-standards:create-plan order-cancellation` (without the prefix in drop-in use and in Copilot)", skill)
+        self.assertIn("It never suggests staying in the same chat; it continues there only when the user asks to.", skill)
         for rel in [".github/prompts/capture-requirements.prompt.md", ".claude/commands/capture-requirements.md"]:
             self.assertIn("Do not continue into planning in this conversation.", self._read(rel), rel)
         for rel in ["README.md", "docs/getting-started.md"]:
             self.assertIn("start a new chat for each planning, execution, or review command", self._read(rel), rel)
+            self.assertIn("after each executed GREEN, OTHER, or REFACTOR milestone", self._read(rel), rel)
+
+    def test_new_chat_points_give_the_command_to_paste(self):
+        # Brief H (0.16.3): a "(new chat)" suffix was easy to skip.
+        for tree, path in ((".github", "prompts/{}.prompt.md"), (".claude", "commands/{}.md")):
+            command = lambda name: self._read(f"{tree}/{path.format(name)}")
+            for name in ("capture-requirements", "review-requirements"):
+                self.assertIn("approve requirements.md, then open a new chat and run: /production-engineering-standards:create-plan <work-item>` (without the prefix in drop-in use and in Copilot)", command(name), (tree, name))
+            self.assertNotIn("(new chat)", command("prepare-pr"), tree)
+            for tool, points in (
+                ("claude", "after the requirements are approved and after each executed GREEN, OTHER, or REFACTOR milestone"),
+                ("copilot", "for each planning, execution, or review command"),
+            ):
+                text = self._read(f"{tree}/skills/prompt-driven-development/templates/application-{tool}-instructions.md")
+                workflow = text.split("## PDD Workflow", 1)[1].split("\n## ", 1)[0]
+                self.assertIn(f"Start a new chat {points};", workflow, (tree, tool))
+                self.assertIn("give the user the exact command to paste into the new chat, and stop. Never suggest staying in the same chat", workflow, (tree, tool))
 
 
 class Release0151ControlsTest(unittest.TestCase):
