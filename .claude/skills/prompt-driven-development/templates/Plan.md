@@ -3,6 +3,8 @@
 <!-- Template guidance — remove every template comment from the finished artifact.
 Apply the `prompt-driven-development` skill's Plan Content Rules to every section below. The Plan defines WHAT is delivered and in which milestone order — not HOW (Implementation Plans) and not externally observable behavior (the API/external contract). After approval it is the single source of truth for the complete development. -->
 
+<!-- Always keep: Status; Objective; In Scope; Out of Scope; Milestones; Requirement Traceability; Verification Commands; Verification Environment; Execution Status; Risks; Final Acceptance Criteria. Leave out any other section that does not apply (`prompt-driven-development` Sections that do not apply) and name it in the last line: `Left out (does not apply): <section> — <reason>`. -->
+
 ## Status
 
 Awaiting human review. This Plan authorizes no contract, Implementation Plan, test, or code change until approved.
@@ -44,6 +46,8 @@ If the work item changes an existing contract, name the current contract the CON
 ## Milestones
 
 Decomposition: one pair | one pair, one plan | one milestone | Split: <reason — separate engineering decision, size, independent capabilities, different risk, ordering, or different verification setup>
+
+Grouped: <small changes of one kind — why they are one kind; omit this line when nothing is grouped>
 
 <!-- Apply the `prompt-driven-development` skill's Adaptive Milestone Decomposition rules: as few milestones as keep each Implementation Plan reviewable; split only for a stated reason, never mechanically.
 

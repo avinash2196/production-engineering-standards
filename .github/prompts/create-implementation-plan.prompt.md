@@ -85,9 +85,9 @@ Do not approve the Implementation Plan yourself.
 
 Apply the `implementation-planning` skill's Pre-authorized Contingencies (a dedicated section, exact trigger, file, and change only), File Scope and Plan Status, and Repeatable, Isolated Verification rules.
 
-Apply the `implementation-planning` skill's Review Summary and Plan Size rules, and list the affected tests (`prompt-driven-development` Test Scope and Output). Apply its Planning-Time Dry Run and Pre-existing Failures rules: before stopping, report the dry-run result (or why none was run), and surface any failure found on the unmodified baseline as a question for the user instead of deciding how the criteria treat it. Cite evidence for every causal claim in the plan, and label an unestablished explanation as a hypothesis.
+Apply the `implementation-planning` skill's Review Summary and Plan Size rules (a grouped plan above about 500 lines stops and asks), and list the affected tests (`prompt-driven-development` Test Scope and Output). Apply its Planning-Time Dry Run and Pre-existing Failures rules: before stopping, report the dry-run result (or why none was run), and surface any failure found on the unmodified baseline as a question for the user instead of deciding how the criteria treat it. Cite evidence for every causal claim in the plan, and label an unestablished explanation as a hypothesis.
 
-Apply the `implementation-planning` skill's Exact Code rules, and before stopping report per file that complete content or a complete diff is present, contains no pseudocode or placeholder, matches the Proposed Changes list, and traces every dependency, plugin, and configuration setting it introduces.
+Apply the `implementation-planning` skill's Exact Code rules, including Removed code, and before stopping check per file that complete content or a complete diff is present, contains no pseudocode or placeholder, matches the Proposed Changes list, and traces every dependency, plugin, and configuration setting it introduces. Do the check in full. The report gives one line that points to the plan's file list and dry run, and then only what was fixed, what is open, and what the user must decide.
 
 Follow the milestone's row in the Plan's Verification Environment (Plan Content Rule 14); if the repository shows it cannot work, stop and ask.
 

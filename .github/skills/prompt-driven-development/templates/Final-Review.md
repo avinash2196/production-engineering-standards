@@ -55,7 +55,11 @@ This review produces findings and recommendations only (`prompt-driven-developme
 | --- | --- | --- | --- | --- | --- |
 |  |  | pre-existing / introduced |  |  |  |
 
-<!-- Record here any correction to an earlier approved artifact; do not edit that artifact. A finding that needs an executable change goes through a new Implementation Plan (and RED before GREEN when it changes behavior). -->
+<!-- Only problems this work item caused, and anything that leaves a criterion unmet. Record here any correction to an earlier approved artifact; do not edit that artifact. A finding that needs an executable change goes through a new Implementation Plan (and RED before GREEN when it changes behavior). -->
+
+## Not Part of This Work
+
+<!-- Pre-existing problems that leave no criterion unmet, one line each: location, problem, severity. No fix and no next command. A High one is also put to the user as a question. Write "none" when there are none. -->
 
 ## Recommendation
 

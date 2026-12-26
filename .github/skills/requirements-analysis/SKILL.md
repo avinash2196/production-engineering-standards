@@ -99,7 +99,7 @@ When the requirements do not state them and neither the repository nor the produ
 Rules:
 
 - Record an answer only when the user gave it or repository evidence establishes it. Never answer a characteristic on the user's behalf, and never add characteristics beyond the list above.
-- Ask only what applies to this system, in one round together with any other clarification questions. For an enhancement, ask only about characteristics the work item could change or depends on.
+- Ask only what applies to this system, in one round together with any other clarification questions. For an enhancement, ask only about characteristics the work item could change or depends on. A characteristic the work item cannot change gets no row; when none applies, the section is left out and named (`prompt-driven-development` Sections that do not apply).
 - Deployment topology and consistency/concurrency are material: while unanswered, they block planning.
 - For the others, "not required for this work item" is a valid answer. Record it explicitly as not required, never as a silent default. "Not required" means no milestone must deliver it; it is not an exclusion. Record a capability as excluded — must not be introduced — only when the user or an approved artifact excludes it.
 - Record every answer in the work item's requirements (Recording Resolved Decisions). Operational requirements are then owned by milestones like any other requirement; `architecture-design`, `distributed-systems`, `observability`, and `resilience-and-degradation` apply when a recorded requirement calls for them.

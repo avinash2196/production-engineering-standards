@@ -2,6 +2,8 @@
 
 <!-- Template guidance — remove every template comment from the finished artifact. Add no section beyond this template unless the milestone needs it, and then say why in one line (`implementation-planning` Plan Size). -->
 
+<!-- Always keep: Milestone; Milestone Type; Review Summary; Authoritative References; Preconditions / Predecessor Evidence; Files in Scope; Proposed Changes; Proposed Code / Tests; Acceptance / Completion Criteria; Verification; Risks; Explicitly Out of Scope; Human Review. Leave out any other section that does not apply (`prompt-driven-development` Sections that do not apply) and name it in the last line before Human Review: `Left out (does not apply): <section> — <reason>`. -->
+
 ## Milestone
 
 ## Milestone Type
@@ -30,7 +32,7 @@ For a paired plan (`Decomposition: one pair, one plan`): name both milestones, f
 
 ## Carried-Forward Decisions
 
-<!-- List decisions from earlier approved Implementation Plans that this milestone relies on, citing the Implementation Plan that approved each, or write `None.` Do not reopen them; a change requires explicit user approval recorded here with its reason. -->
+<!-- List decisions from earlier approved Implementation Plans that this milestone relies on, citing the Implementation Plan that approved each. Do not reopen them; a change requires explicit user approval recorded here with its reason. -->
 
 ## Preconditions / Predecessor Evidence
 
@@ -54,7 +56,7 @@ Include relevant classes, methods, interfaces, signatures, structures, or config
 
 ## Proposed Code / Tests
 
-<!-- For every file in scope, include the exact code: the complete final content of a created file, and for a modified file either its complete final content or a complete unified diff covering every changed line with enough context to apply mechanically. No pseudocode, placeholders, ellipses, or partial fragments. Every change shown here must be named in Proposed Changes, and every change named there must appear here. Notes may explain the code; they never correct or override it.
+<!-- For every file in scope, include the exact code: the complete final content of a created file, and for a modified file either its complete final content or a complete unified diff covering every changed line with enough context to apply mechanically. No pseudocode, placeholders, ellipses, or partial fragments. Removed code that `Plan.md` approves by name is listed instead: file, name, and line range at a named commit, and the number of deleted lines. Every change shown here must be named in Proposed Changes, and every change named there must appear here. Notes may explain the code; they never correct or override it.
 
 The proposed content in this section is for review only and must not be applied during Implementation Plan creation. -->
 
@@ -92,11 +94,11 @@ Criteria limiting which files may change exclude this milestone's own Execution 
 
 ## Pre-authorized Contingencies
 
-<!-- `None.` when there are none. Each entry: exact observable trigger, exact file, exact change. Anything not listed returns to planning. A contingency may never remove, loosen, or weaken a test assertion or an Acceptance / Completion Criterion. -->
+<!-- Each entry: exact observable trigger, exact file, exact change. Anything not listed returns to planning. A contingency may never remove, loosen, or weaken a test assertion or an Acceptance / Completion Criterion. -->
 
 ## Rollback / Recovery
 
-<!-- `None.` when not relevant. Reverse only this milestone's changes, file by file; never use repository-wide reset, clean, or checkout operations that could remove unrelated or uncommitted work. -->
+<!-- Reverse only this milestone's changes, file by file; never use repository-wide reset, clean, or checkout operations that could remove unrelated or uncommitted work. -->
 
 ## Explicitly Out of Scope
 
