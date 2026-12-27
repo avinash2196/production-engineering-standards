@@ -862,6 +862,32 @@ def validate_plugin_hooks(root: Path, errors: list[str]) -> None:
         errors.append(f"{PLUGIN_HOOKS_FILE}: no PreToolUse hook runs plan_scope_guard.py")
 
 
+# 0.17.0 (brief F S11): Copilot runs the same guard. Its hook file is named by the
+# plugin manifest and also works from a project's own .github/hooks/.
+COPILOT_HOOKS_FILE = ".github/hooks/hooks.json"
+GUARD_COPIES = (".github/hooks/plan_scope_guard.py", f"{PLUGIN_ROOT}/hooks/plan_scope_guard.py")
+
+
+def validate_copilot_hooks(root: Path, errors: list[str]) -> None:
+    manifest = _load_json(root, COPILOT_PLUGIN_MANIFEST, errors)
+    if manifest is not None and manifest.get("hooks") != COPILOT_HOOKS_FILE:
+        errors.append(f"{COPILOT_PLUGIN_MANIFEST}: 'hooks' must name {COPILOT_HOOKS_FILE}")
+    copies = [root / rel for rel in GUARD_COPIES]
+    if not all(path.is_file() for path in copies) or copies[0].read_bytes() != copies[1].read_bytes():
+        errors.append(f"plan scope guard: {GUARD_COPIES[0]} and {GUARD_COPIES[1]} must exist and be identical")
+    data = _load_json(root, COPILOT_HOOKS_FILE, errors)
+    if data is None:
+        return
+    entries = (data.get("hooks") or {}).get("preToolUse") or []
+    guards = [e for e in entries if all(GUARD_COPIES[0] in e.get(shell, "") for shell in ("bash", "powershell"))]
+    if not guards:
+        errors.append(f"{COPILOT_HOOKS_FILE}: no preToolUse hook runs the plan scope guard in both bash and powershell")
+    for entry in guards:
+        missing = {"create", "edit", "apply_patch"} - set(entry.get("matcher", "").split("|"))
+        if missing:
+            errors.append(f"{COPILOT_HOOKS_FILE}: plan scope guard matcher misses {sorted(missing)}")
+
+
 # The fixed Command Routing section (brief E C29) is the only text a new chat
 # always loads that points requests at the commands. Every command it names
 # must exist in both tools, and it must list open Final Reviews (C36).
@@ -1059,6 +1085,7 @@ VALIDATORS = [
     validate_lighter_work,
     validate_strategy,
     validate_plugin_hooks,
+    validate_copilot_hooks,
     validate_command_routing,
     validate_real_verification,
     validate_pdd_skill_parts,

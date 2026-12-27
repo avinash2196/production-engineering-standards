@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "matcher": "create|edit|apply_patch",
+        "bash": "f=\"${PLUGIN_ROOT:-.}/.github/hooks/plan_scope_guard.py\"; if [ -f \"$f\" ]; then for p in python3 python; do if \"$p\" -c 'import sys; sys.exit(sys.version_info < (3, 8))' </dev/null >/dev/null 2>&1; then \"$p\" \"$f\"; exit 0; fi; done; fi; echo 'production-engineering-standards: Python 3.8+ or the guard script not found; the plan scope guard is off and the edit is allowed.' >&2; exit 0",
+        "powershell": "$r = $env:PLUGIN_ROOT; if (-not $r) { $r = '.' }; $f = Join-Path $r '.github/hooks/plan_scope_guard.py'; if (Test-Path -LiteralPath $f) { foreach ($p in 'python3', 'python') { if (Get-Command $p -ErrorAction SilentlyContinue) { & $p -c 'import sys; sys.exit(sys.version_info < (3, 8))' 2>$null | Out-Null; if ($LASTEXITCODE -eq 0) { & $p $f; exit 0 } } } }; [Console]::Error.WriteLine('production-engineering-standards: Python 3.8+ or the guard script not found; the plan scope guard is off and the edit is allowed.'); exit 0",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}

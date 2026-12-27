@@ -441,6 +441,18 @@ class PluginHooksTest(ValidatorMutationTestCase):
         self._replace(".claude/hooks/hooks.json", "Edit|Write|MultiEdit", "Edit|MultiEdit")
         self.assert_error_containing("plan scope guard matcher misses ['Write']")
 
+    def test_copilot_manifest_without_hooks_fails(self):
+        self._replace(".github/plugin/plugin.json", '"hooks"', '"hook"')
+        self.assert_error_containing("'hooks' must name .github/hooks/hooks.json")
+
+    def test_copilot_matcher_without_patch_fails(self):
+        self._replace(".github/hooks/hooks.json", "create|edit|apply_patch", "create|edit")
+        self.assert_error_containing("matcher misses ['apply_patch']")
+
+    def test_different_guard_copies_fail(self):
+        self._replace(".github/hooks/plan_scope_guard.py", "return 2", "return 0")
+        self.assert_error_containing("must exist and be identical")
+
     def test_routing_to_missing_command_fails(self):
         self._replace(
             ".github/skills/prompt-driven-development/templates/application-claude-instructions.md",

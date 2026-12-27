@@ -7,5 +7,6 @@
   },
   "agents": ".github/agents/",
   "skills": ".github/skills/",
-  "commands": ".github/prompts/"
+  "commands": ".github/prompts/",
+  "hooks": ".github/hooks/hooks.json"
 }
