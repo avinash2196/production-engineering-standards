@@ -46,7 +46,7 @@ This core holds the rules every PDD command needs. The other sections are in fil
 | `plan-rules.md` | Plan Content Rules, Changed Contracts | `create-plan`, `create-api-contract`, Final Reviews |
 | `execution.md` | Implementation Plan, Test Scope and Output, Plan Integrity, Plan Progress | `create-implementation-plan`, `generate-tests`, `implement-approved-plan`, `refactor-code`, `prepare-pr`, Final Reviews |
 | `final-review.md` | Final Review Authority | `review-code`, `review-production-readiness` |
-| `strategy.md` | Strategy Artifact, Split Levels, Dependencies and Parallel Work, Work Item of a Strategy | `create-strategy`; others only for a strategy's work item |
+| `strategy.md` | Strategy Artifact, Split Levels, Dependencies and Parallel Work, Starting Parallel Work, Work Item of a Strategy | `create-strategy`; others only for a strategy's work item |
 
 A command reads another part whenever a rule it applies points there (for example a Plan Content Rule number).
 
@@ -66,7 +66,7 @@ A new project normally needs CONTRACT (when it exposes a contract), FOUNDATION (
 
 ## Work-Item Folders
 
-Every piece of work — the initial build of a new project and every later enhancement or fix — is a work item with its own folder, so new and existing projects use the same structure:
+Every piece of work — the initial build of a new project and every later enhancement or fix — is a work item with its own folder:
 
 ```
 docs/.ai/<work-item>/
@@ -111,11 +111,11 @@ Approval is read only from the artifact. Before any execution command changes a 
 
 After verified execution, update that same Human Review status to executed, point to the evidence recorded in `Plan.md`, and leave no stale status text. A paired plan after RED only records `RED executed — see Plan.md; GREEN approved, not yet executed`; the GREEN step needs no new approval, and the plan becomes `Executed` after GREEN.
 
-The same rule applies to every artifact a command builds on: the requirements before a Plan, the Plan before a contract or Implementation Plan, the contract before the milestones that depend on it. Each records its approval in its own Status section, written there by the main conversation at the user's word; a contract's approval also marks its CONTRACT milestone complete in `Plan.md` Execution Status, pointing to the contract. Before working, a command reads its predecessor's recorded status and cites the artifact, never the conversation. A revised artifact returns to awaiting review. If no approval is recorded, ask and stop.
+The same rule applies to every artifact a command builds on: the requirements before a Plan, the Plan before a contract or Implementation Plan, the contract before the milestones that depend on it. Each records its approval in its own Status section, written there by the main conversation at the user's word; a contract's approval also marks its CONTRACT milestone complete in `Plan.md` Execution Status, pointing to the contract. Before working, a command reads its predecessor's recorded status and cites the artifact, never the conversation. A revised artifact returns to awaiting review.
 
 ### Fresh Context
 
-The artifacts carry all state between steps, so every command that works from artifacts runs in a fresh context with its role agent and no conversation history: `create-plan`, `create-api-contract`, and `create-implementation-plan` (planner); `generate-tests` (test-engineer); `implement-approved-plan` (implementation-engineer); `refactor-code` (refactoring-engineer); `review-code`, `review-production-readiness`, and `review-architecture` (the matching reviewer); `prepare-pr` (code-reviewer). Claude Code runs them with `context: fork`. Copilot runs them inline in the main conversation, because Copilot CLI subagents cannot yet write files with these agents' tool lists; there the command still reads state only from the artifacts and the repository and does not rely on earlier conversation. Commands that need back-and-forth with the user — `create-strategy`, `capture-requirements`, `review-requirements`, the setup commands, and `migrate-oracle-to-postgres` — run in the main conversation.
+The artifacts carry all state between steps, so every command that works from artifacts runs in a fresh context with its role agent and no conversation history: `create-plan`, `create-api-contract`, and `create-implementation-plan` (planner); `generate-tests` (test-engineer); `implement-approved-plan` (implementation-engineer); `refactor-code` (refactoring-engineer); `review-code`, `review-production-readiness`, and `review-architecture` (the matching reviewer); `prepare-pr` (code-reviewer). Claude Code runs them with `context: fork`. Copilot runs them inline in the main conversation, because Copilot CLI subagents cannot yet write files with these agents' tool lists; there the command still does not rely on earlier conversation. Commands that need back-and-forth with the user — `create-strategy`, `capture-requirements`, `review-requirements`, the setup commands, and `migrate-oracle-to-postgres` — run in the main conversation.
 
 A fresh-context command reads state only from the artifacts and the repository, and only the inputs it needs:
 
@@ -137,7 +137,7 @@ RED reads the requirements and contract because it checks that each assertion ma
 
 Its report ends with exactly one of: what it wrote or executed, with its evidence; `Stopped — awaiting user: <questions, or the approval needed>`; or `Blocked — <reason>`. It holds nothing else: no recap of the steps taken and no restatement of the artifact. The main conversation relays the report; the user answers there.
 
-Every PDD command's report then closes with one `Next:` line naming the step that follows: the approval needed and the next command with its work item (for example `Next: approve Plan.md, then create-implementation-plan order-cancellation`), the answers needed, or `Next: none — work item closed`. Before writing it, read the next open row in `Plan.md` (both milestones of a paired plan), and name only commands this plugin has. In Copilot, run each fresh-context command above in a new chat. Record any pending approval in the artifact before switching chats. In Claude Code the main conversation still grows with every report, so start a new chat after the requirements are approved and after each executed GREEN, OTHER, or REFACTOR milestone; the artifacts hold all the state.
+Every PDD command's report then closes with one `Next:` line naming the step that follows: the approval needed and the next command with its work item, the answers needed, or `Next: none — work item closed`. Before writing it, read the next open row in `Plan.md` (both milestones of a paired plan), and name only commands this plugin has. In Copilot, run each fresh-context command above in a new chat. Record any pending approval in the artifact before switching chats. In Claude Code the main conversation still grows with every report, so start a new chat after the requirements are approved and after each executed GREEN, OTHER, or REFACTOR milestone; the artifacts hold all the state.
 
 When the next command needs a new chat, the `Next:` line says so and gives the full command to paste: `Next: approve requirements.md, then open a new chat and run: /production-engineering-standards:create-plan order-cancellation` (without the prefix in drop-in use and in Copilot). The main conversation records the approval, repeats that command, and stops. It never suggests staying in the same chat; it continues there only when the user asks to.
 

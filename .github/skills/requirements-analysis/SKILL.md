@@ -36,7 +36,7 @@ When writing or updating a requirements artifact:
 
 ## Size Check
 
-Before any other question, check whether the request is too large for one work item. It is too large when it holds separate services, libraries, or repositories, or independently deliverable capabilities, or more than about 15 requirements. Then stop, show the proposed split with the reason for each part, and route it to `create-strategy`.
+Check this before any other question. A request is too large for one work item when it holds separate services, libraries, or repositories, or independently deliverable capabilities, or more than about 15 requirements. Then stop, show the proposed split with the reason for each part, and route it to `create-strategy`.
 
 - The user may keep one work item. Record that answer in the Clarification Log and continue.
 - Several small fixes in one repository are one work item, however many there are, unless another reason above applies.

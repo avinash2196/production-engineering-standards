@@ -537,6 +537,22 @@ class PluginHooksTest(ValidatorMutationTestCase):
         )
         self.assert_error_containing("missing strategy rule 'Only the user approves it'")
 
+    def test_forced_worktree_removal_fails(self):
+        self._replace(
+            ".github/skills/prompt-driven-development/strategy.md",
+            "Never use `--force` and never delete a branch.",
+            "Use `--force` when needed.",
+        )
+        self.assert_error_containing("missing strategy rule 'Never use `--force`")
+
+    def test_documents_only_run_with_other_files_fails(self):
+        self._replace(
+            ".claude/commands/prepare-pr.md",
+            "Any other changed file stops it",
+            "Any other changed file is added",
+        )
+        self.assert_error_containing(".claude/commands/prepare-pr.md: missing strategy rule")
+
     def test_missing_pdd_part_fails(self):
         (self.repo / ".github/skills/prompt-driven-development/plan-rules.md").unlink()
         self.assert_error_containing("plan-rules.md: missing PDD skill part")

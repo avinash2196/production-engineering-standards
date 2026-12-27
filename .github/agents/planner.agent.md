@@ -85,4 +85,6 @@ Do not modify:
 - deployment configuration;
 - runtime configuration.
 
+`create-strategy <strategy> start` may create and remove worktrees, with their new branches, on the user's word and exactly as `prompt-driven-development` Starting Parallel Work defines. It changes no file.
+
 Code shown inside an Implementation Plan is proposed review content only and does not violate this boundary.
