@@ -277,3 +277,40 @@ One existing assertion changes, because item 8 changes its rule: `test_prepare_p
 - Parallel milestones inside one Plan (F6): Plan Content Rule 1 stays.
 - A development loop runner that drives sessions automatically: its own repository, not the plugin (brief C).
 - Agents that run several work items from one chat (Q11): not chosen, because questions and approvals would mix, and Copilot cannot do it with these roles.
+
+## S11 — Copilot has no scope guard
+
+Reported by the user on 2026-12-27. Status: change plan below awaits approval; nothing is changed yet.
+
+**Problem.** In Claude Code a hook blocks an edit outside the active Implementation Plan's Files in Scope (0.16.0). In Copilot only the written rules and `prepare-pr` notice it, after the edit is made.
+
+### Evidence (2026-12-27)
+
+The GitHub and VS Code hook documentation was read, and a throwaway hook was run in the real Copilot CLI 1.0.114 on Windows. The CLI ran offline against a local stand-in model, so no paid run was made.
+
+| Checked | Result |
+| --- | --- |
+| Plugin hook, named by `hooks` in `.github/plugin/plugin.json` | Runs. The blocked file was not written, and the model received the reason. |
+| Edit tools | `create` and `edit` send `path`. `apply_patch` (GPT models) sends plain patch text that can name several files. All three can be blocked. |
+| A hook that fails | Copilot blocks every edit. Claude Code allows it. |
+| Hook file in the project's `.github/hooks/` | Runs only when the folder is trusted. |
+| Windows | The hook runs in PowerShell, so the shell command of the Claude hook cannot be reused. |
+
+### Change plan (awaiting approval)
+
+| # | File | Change |
+| --- | --- | --- |
+| 1 | `plan_scope_guard.py` | One script for both tools, kept identical in `.claude/hooks/` and `.github/hooks/`. It also reads Copilot's `path` and every file named in a patch (added, updated, deleted, or moved to), and answers in Copilot's format. The scope rule itself does not change. |
+| 2 | `plan_scope_guard.py` | An unexpected error gives a warning and allows the edit, in both tools. Otherwise one bug would block all work in Copilot. |
+| 3 | `.github/hooks/hooks.json` (new) | Runs the guard before `create`, `edit`, and `apply_patch`, with one command for Bash and one for PowerShell. It first checks that Python really starts; without Python it warns and allows the edit, as in Claude Code. |
+| 4 | `.github/plugin/plugin.json` | Names the hook file. |
+| 5 | `tooling/` | Validator: both guard copies are identical, the manifest names the hook file, and all three tools are matched. Tests are written first: each Copilot edit form in and out of scope, a patch with one file outside the scope, an error, missing Python, and the unchanged Claude Code results. |
+| 6 | `README.md`, `docs/getting-started.md` | "Copilot has no hook" is replaced by what each tool blocks and what it does not. |
+
+After the change, the real hook is run once more in the offline Copilot CLI: in scope, out of scope, and in a patch.
+
+**What stays the same.** The guard acts only when exactly one approved plan is not yet executed. Edits made through shell commands are not seen in either tool, so `prepare-pr` still checks the whole diff. No command text grows.
+
+**Limits to state.** Copilot in VS Code uses the same hook system but is not tested here. Copilot in the cloud reads hooks only from the project's own `.github/hooks/`, not from the plugin.
+
+**Release.** Part 4 of 0.17.0, before the version bump, because 0.17.0 is not released yet.
