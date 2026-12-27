@@ -11,12 +11,14 @@ An Implementation Plan is a human-review artifact, not a task list. For the auth
 - authoritative artifact references and predecessor evidence;
 - the current repository state relevant to the milestone;
 - the exact files to create, modify, or delete, and the ordered proposed changes, with the classes, methods, interfaces, signatures, structures, or configuration they touch;
-- exact code: the complete final content of every file to be created, and for every file to be modified either its complete final content or a complete unified diff covering every changed line with enough context to apply mechanically — never pseudocode, placeholders, ellipses, or partial fragments;
+- exact code: the complete final content of every file to be created, and for every file to be modified either its complete final content or a complete unified diff covering every changed line with enough context to apply mechanically — never pseudocode, placeholders, ellipses, or partial fragments. Removed code that `Plan.md` approves by name may be listed instead (`implementation-planning` Exact Code);
 - explicit Acceptance / Completion Criteria for the specific milestone, distinct from the verification that demonstrates them;
 - verification commands and expected milestone evidence;
 - risks and explicit exclusions.
 
 The planner writes the proposed code in the Implementation Plan for review, and never applies it to production source, tests, or build, deployment, or runtime configuration.
+
+**Sections that do not apply.** The requirements, Plan, and Implementation Plan templates each name the sections that always stay. Leave out any other section that does not apply, instead of writing that nothing changes, and name it with its reason in the document's last line before the approval status (at the end when the status comes first): `Left out (does not apply): <section> — <reason>`. When unsure whether a section applies, keep it.
 
 ## Test Scope and Output
 

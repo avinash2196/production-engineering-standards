@@ -937,8 +937,43 @@ RUN_DEFECT_TOKENS = {
 }
 
 
+# 0.17.0 (brief F): lighter documents that keep every review, a plain go, and a
+# point where work stops, required in both tools.
+LIGHTER_WORK_TOKENS = {
+    "command:prepare-pr": [
+        "Save the digest in `PR-Draft.digest` next to the draft",
+        "or no digest is recorded, do stop 1 again and stop",
+    ],
+    "command:implement-approved-plan": ["remove exactly the listed names"],
+    "command:generate-tests": ["remove exactly the listed names"],
+    "command:refactor-code": ["remove exactly the listed names"],
+    "skills/implementation-planning/SKILL.md": ["**Removed code.**", "is still shown in full"],
+    "skills/code-review/SKILL.md": ["Not part of this work"],
+    "skills/prompt-driven-development/SKILL.md": [
+        "## When Work Stops",
+        "Only a High one is put to the user as a question",
+    ],
+    "skills/prompt-driven-development/milestone-types.md": [
+        "**Grouped small changes.**",
+        "Grouping never merges RED and GREEN and removes no approval",
+    ],
+    "skills/prompt-driven-development/execution.md": ["**Sections that do not apply.**"],
+    "skills/prompt-driven-development/templates/requirements.md": ["<!-- Always keep: Goal; Status;"],
+    "skills/prompt-driven-development/templates/Plan.md": ["<!-- Always keep: Status; Objective;"],
+    "skills/prompt-driven-development/templates/Implementation-Plan.md": ["<!-- Always keep: Milestone; Milestone Type;"],
+}
+
+
 def validate_run_defects(root: Path, errors: list[str]) -> None:
-    for key, tokens in RUN_DEFECT_TOKENS.items():
+    _require_tokens(root, errors, RUN_DEFECT_TOKENS, "run-defect")
+
+
+def validate_lighter_work(root: Path, errors: list[str]) -> None:
+    _require_tokens(root, errors, LIGHTER_WORK_TOKENS, "lighter-work")
+
+
+def _require_tokens(root: Path, errors: list[str], required: dict[str, list[str]], kind: str) -> None:
+    for key, tokens in required.items():
         if key.startswith("command:"):
             name = key.removeprefix("command:")
             rels = [f"{env_rel}/{pattern.format(name=name)}" for env_rel, pattern in COMMAND_ENVIRONMENTS.items()]
@@ -951,7 +986,7 @@ def validate_run_defects(root: Path, errors: list[str]) -> None:
             text = path.read_text(encoding="utf-8")
             for token in tokens:
                 if token not in text:
-                    errors.append(f"{rel}: missing run-defect rule '{token}'")
+                    errors.append(f"{rel}: missing {kind} rule '{token}'")
 
 
 def validate_review_rule_ids(root: Path, errors: list[str]) -> None:
@@ -996,6 +1031,7 @@ VALIDATORS = [
     validate_no_code_change_bypass,
     validate_review_rule_ids,
     validate_run_defects,
+    validate_lighter_work,
     validate_plugin_hooks,
     validate_command_routing,
     validate_real_verification,

@@ -41,7 +41,7 @@ This core holds the rules every PDD command needs. The other sections are in fil
 
 | File | Sections | Read up front by |
 | --- | --- | --- |
-| `SKILL.md` (this core) | Lifecycle, Milestone Types (table), Work-Item Folders, Artifact Authority, Approval Status, Fresh Context, Task Prompt Boundary, Scope Control | every PDD command |
+| `SKILL.md` (this core) | Lifecycle, Milestone Types (table), Work-Item Folders, Artifact Authority, Approval Status, Fresh Context, Task Prompt Boundary, When Work Stops, Attempts and Escalation, Scope Control | every PDD command |
 | `milestone-types.md` | Failing Tests: RED or OTHER, Standalone REFACTOR, OTHER, Only RED Ends Failing, Fix Work Items, Milestone Controls (Adaptive Milestone Decomposition, Conditional SETUP / FOUNDATION) | `create-plan`, `create-implementation-plan`, `generate-tests`, Final Reviews |
 | `plan-rules.md` | Plan Content Rules, Changed Contracts | `create-plan`, `create-api-contract`, Final Reviews |
 | `execution.md` | Implementation Plan, Test Scope and Output, Plan Integrity, Plan Progress | `create-implementation-plan`, `generate-tests`, `implement-approved-plan`, `refactor-code`, `prepare-pr`, Final Reviews |
@@ -135,7 +135,7 @@ RED reads the requirements and contract because it checks that each assertion ma
 
 Its report ends with exactly one of: what it wrote or executed, with its evidence; `Stopped — awaiting user: <questions, or the approval needed>`; or `Blocked — <reason>`. It holds nothing else: no recap of the steps taken and no restatement of the artifact. The main conversation relays the report; the user answers there, and any approval is recorded in the artifact (Approval Status) before the next command runs.
 
-Every PDD command's report then closes with one `Next:` line naming the step that follows: the approval needed and the next command with its work item (for example `Next: approve Plan.md, then create-implementation-plan order-cancellation`), the answers needed, or `Next: none — work item closed`. In Copilot, run each fresh-context command above in a new chat. Copilot runs them inline, so a new chat is what keeps the earlier conversation out. Record any pending approval in the artifact before switching chats. In Claude Code these commands already run in a fresh context, but the main conversation still grows with every report and approval, so start a new chat after the requirements are approved and after each executed GREEN, OTHER, or REFACTOR milestone; the artifacts hold all the state.
+Every PDD command's report then closes with one `Next:` line naming the step that follows: the approval needed and the next command with its work item (for example `Next: approve Plan.md, then create-implementation-plan order-cancellation`), the answers needed, or `Next: none — work item closed`. Before writing it, read the next open row in `Plan.md` (both milestones of a paired plan), and name only commands this plugin has. In Copilot, run each fresh-context command above in a new chat. Record any pending approval in the artifact before switching chats. In Claude Code the main conversation still grows with every report, so start a new chat after the requirements are approved and after each executed GREEN, OTHER, or REFACTOR milestone; the artifacts hold all the state.
 
 When the next command needs a new chat, the `Next:` line says so and gives the full command to paste: `Next: approve requirements.md, then open a new chat and run: /production-engineering-standards:create-plan order-cancellation` (without the prefix in drop-in use and in Copilot). The main conversation records the approval, repeats that command, and stops. It never suggests staying in the same chat; it continues there only when the user asks to.
 
@@ -144,6 +144,10 @@ When the next command needs a new chat, the `Next:` line says so and gives the f
 Persistent instructions, agents, and skills do not replace the active task prompt. The active task still identifies its authorization boundary, as applicable: goal, authoritative inputs, current milestone and its type, requested output, files or areas allowed to change, milestone-specific constraints, and success criteria.
 
 Role belongs to the selected agent. Reusable engineering knowledge belongs to skills. Stable governance belongs to instructions.
+
+## When Work Stops
+
+A work item is finished when its approved criteria are met. A problem that existed before it is one line under "Not part of this work", with no fix and no next command. Only a High one is put to the user as a question. A command proposes no other new work; the user asks for it.
 
 ## Attempts and Escalation
 

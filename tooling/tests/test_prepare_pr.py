@@ -63,7 +63,7 @@ class PreparePrCommandTest(unittest.TestCase):
         for rel in PAIR:
             text = read(rel)
             self.assertIn("git hash-object <files, sorted> | git hash-object --stdin", text, rel)
-            self.assertIn("If either differs from the `go` digest, or no digest is given, do stop 1 again and stop.", text, rel)
+            self.assertIn("If either differs from the saved digest, or from one given with `go`, or no digest is recorded, do stop 1 again and stop.", text, rel)
             self.assertIn("never `git add -A` or `git add .`", text, rel)
             self.assertIn("plus `docs/.ai/<work-item>/` in work-item mode", text, rel)
             self.assertIn("add `Committed as <hash>`", text, rel)

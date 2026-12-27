@@ -497,6 +497,30 @@ class PluginHooksTest(ValidatorMutationTestCase):
         )
         self.assert_error_containing("missing run-defect rule 'Never delete a file or folder")
 
+    def test_saved_digest_removed_from_one_tool_fails(self):
+        self._replace(
+            ".github/prompts/prepare-pr.prompt.md",
+            "Save the digest in `PR-Draft.digest` next to the draft",
+            "Report the digest",
+        )
+        self.assert_error_containing(".github/prompts/prepare-pr.prompt.md: missing lighter-work rule")
+
+    def test_grouping_without_its_review_limit_fails(self):
+        self._replace(
+            ".claude/skills/prompt-driven-development/milestone-types.md",
+            "Grouping never merges RED and GREEN and removes no approval",
+            "Grouping may merge approvals",
+        )
+        self.assert_error_containing("missing lighter-work rule 'Grouping never merges RED and GREEN")
+
+    def test_point_to_stop_removed_fails(self):
+        self._replace(
+            ".claude/skills/prompt-driven-development/SKILL.md",
+            "## When Work Stops",
+            "## Follow-Up Work",
+        )
+        self.assert_error_containing("missing lighter-work rule '## When Work Stops'")
+
     def test_missing_pdd_part_fails(self):
         (self.repo / ".github/skills/prompt-driven-development/plan-rules.md").unlink()
         self.assert_error_containing("plan-rules.md: missing PDD skill part")

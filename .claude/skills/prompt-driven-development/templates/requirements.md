@@ -3,6 +3,8 @@
 <!-- Template guidance — remove every template comment from the finished artifact.
 Apply the `requirements-analysis` skill's Requirements Capture rules to every section below. Build this artifact from this template, the user's input, and inspection of the current repository — never from another work item's requirements artifact. -->
 
+<!-- Always keep: Goal; Status; Requirements; Explicit Exclusions; Acceptance Criteria; Clarification Log; Provenance Check. Leave out any other section that does not apply (`prompt-driven-development` Sections that do not apply) and name it in the last line: `Left out (does not apply): <section> — <reason>`. -->
+
 Every item ends with one source label:
 
 - `[User: brief]` or `[User: Qn]` — stated by the user, in the brief or in the answer to clarification question n (see Clarification Log).
@@ -42,7 +44,7 @@ Awaiting human review. This artifact does not authorize a Plan, contract, Implem
 | Characteristic | Answer | Source |
 |----------------|--------|--------|
 
-<!-- Record "not required for this work item" as not required. It is not an exclusion unless the user excluded it. -->
+<!-- One row per characteristic this work item could change or depends on. Record "not required for this work item" as not required. It is not an exclusion unless the user excluded it. -->
 
 ## Real-System Verification
 
