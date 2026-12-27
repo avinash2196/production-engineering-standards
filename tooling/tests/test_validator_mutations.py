@@ -441,6 +441,18 @@ class PluginHooksTest(ValidatorMutationTestCase):
         self._replace(".claude/hooks/hooks.json", "Edit|Write|MultiEdit", "Edit|MultiEdit")
         self.assert_error_containing("plan scope guard matcher misses ['Write']")
 
+    def test_copilot_manifest_without_hooks_fails(self):
+        self._replace(".github/plugin/plugin.json", '"hooks"', '"hook"')
+        self.assert_error_containing("'hooks' must name .github/hooks/hooks.json")
+
+    def test_copilot_matcher_without_patch_fails(self):
+        self._replace(".github/hooks/hooks.json", "create|edit|apply_patch", "create|edit")
+        self.assert_error_containing("matcher misses ['apply_patch']")
+
+    def test_different_guard_copies_fail(self):
+        self._replace(".github/hooks/plan_scope_guard.py", "return 2", "return 0")
+        self.assert_error_containing("must exist and be identical")
+
     def test_routing_to_missing_command_fails(self):
         self._replace(
             ".github/skills/prompt-driven-development/templates/application-claude-instructions.md",
@@ -496,6 +508,62 @@ class PluginHooksTest(ValidatorMutationTestCase):
             "Delete temporary files",
         )
         self.assert_error_containing("missing run-defect rule 'Never delete a file or folder")
+
+    def test_saved_digest_removed_from_one_tool_fails(self):
+        self._replace(
+            ".github/prompts/prepare-pr.prompt.md",
+            "Save the digest in `PR-Draft.digest` next to the draft",
+            "Report the digest",
+        )
+        self.assert_error_containing(".github/prompts/prepare-pr.prompt.md: missing lighter-work rule")
+
+    def test_grouping_without_its_review_limit_fails(self):
+        self._replace(
+            ".claude/skills/prompt-driven-development/milestone-types.md",
+            "Grouping never merges RED and GREEN and removes no approval",
+            "Grouping may merge approvals",
+        )
+        self.assert_error_containing("missing lighter-work rule 'Grouping never merges RED and GREEN")
+
+    def test_point_to_stop_removed_fails(self):
+        self._replace(
+            ".claude/skills/prompt-driven-development/SKILL.md",
+            "## When Work Stops",
+            "## Follow-Up Work",
+        )
+        self.assert_error_containing("missing lighter-work rule '## When Work Stops'")
+
+    def test_missing_strategy_command_in_one_tool_fails(self):
+        (self.repo / ".claude/commands/create-strategy.md").unlink()
+        self.assert_error_containing("missing required PDD command 'create-strategy'")
+
+    def test_missing_strategy_part_fails(self):
+        (self.repo / ".github/skills/prompt-driven-development/strategy.md").unlink()
+        self.assert_error_containing("strategy.md: missing PDD skill part")
+
+    def test_strategy_approval_rule_removed_fails(self):
+        self._replace(
+            ".claude/skills/prompt-driven-development/strategy.md",
+            "Only the user approves it",
+            "It is approved",
+        )
+        self.assert_error_containing("missing strategy rule 'Only the user approves it'")
+
+    def test_forced_worktree_removal_fails(self):
+        self._replace(
+            ".github/skills/prompt-driven-development/strategy.md",
+            "Never use `--force` and never delete a branch.",
+            "Use `--force` when needed.",
+        )
+        self.assert_error_containing("missing strategy rule 'Never use `--force`")
+
+    def test_documents_only_run_with_other_files_fails(self):
+        self._replace(
+            ".claude/commands/prepare-pr.md",
+            "Any other changed file stops it",
+            "Any other changed file is added",
+        )
+        self.assert_error_containing(".claude/commands/prepare-pr.md: missing strategy rule")
 
     def test_missing_pdd_part_fails(self):
         (self.repo / ".github/skills/prompt-driven-development/plan-rules.md").unlink()

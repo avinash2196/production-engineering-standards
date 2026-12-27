@@ -50,7 +50,8 @@ Directly under Milestone Type, at most about 8 lines: the behavior change (or "t
 
 Keep the exact before and after code in full; trim everything around it.
 
-- A section with nothing to say is one line, `None.`: Carried-Forward Decisions, Risks, Pre-authorized Contingencies, Rollback / Recovery.
+- Leave out a section that does not apply, and name it in the Left out line (`prompt-driven-development` Sections that do not apply). Risks always stays; with nothing to say it is `None.`
+- When a plan for grouped small changes passes about 500 lines, not counting listed removals, stop and ask the user: review it as it is, or split it through `create-plan`.
 - Current Repository State lists only the facts the exact code depends on, each with `path:line`. No inventory.
 - The Planning-Time Dry Run records each command and its result, not a narrative.
 - Add no section beyond the template unless the milestone needs it, and say why in one line.
@@ -178,6 +179,8 @@ A check that fails on the unmodified baseline — a flaky or already-broken test
 ## Exact Code
 
 An Implementation Plan is reviewed as the exact code that will be written. For every file in scope it contains the complete final content of a created file, and for a modified file either its complete final content or a complete unified diff covering every changed line with enough context to apply mechanically. Pseudocode, placeholders, ellipses, "unchanged" gaps, and partial fragments are not allowed for any code, test, configuration, or build file that will be written.
+
+**Removed code.** Code whose removal the approved `Plan.md` names may be listed instead of shown: file, name, and line range at a named commit, with the number of deleted lines per file. All new or changed code, including the lines around a removal, is still shown in full. The dry run applies the list and confirms the deleted-line count and that each name is gone.
 
 Path patterns — ignore rules, globs, and configured file or directory paths — must match only what they are intended to match; anchor a pattern to the repository root when it is meant for a root-level path.
 

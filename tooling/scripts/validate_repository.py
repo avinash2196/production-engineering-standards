@@ -60,6 +60,7 @@ SKILL_MIRROR_ENVIRONMENTS = [".github/skills", ".claude/skills"]
 SKILL_SYNC_ALLOWED_DIVERGENCES: set[str] = set()
 
 REQUIRED_PDD_OPERATIONS = [
+    "create-strategy",
     "capture-requirements",
     "create-plan",
     "create-api-contract",
@@ -712,6 +713,7 @@ def validate_pdd_contract(root: Path, errors: list[str]) -> None:
             errors.append(f"missing required PDD prompt: {name}")
 
     required_templates = [
+        ".github/skills/prompt-driven-development/templates/Strategy.md",
         ".github/skills/prompt-driven-development/templates/Plan.md",
         ".github/skills/prompt-driven-development/templates/Final-Review.md",
         ".github/skills/prompt-driven-development/templates/application-copilot-instructions.md",
@@ -761,8 +763,11 @@ def validate_pdd_contract(root: Path, errors: list[str]) -> None:
 # demand. Every part exists in the Parts table, every section heading lives in
 # exactly one file, and each command names the parts it reads up front.
 PDD_SKILL_DIR = ".github/skills/prompt-driven-development"
-PDD_PARTS = ["milestone-types.md", "plan-rules.md", "execution.md", "final-review.md"]
+PDD_REVIEW_PARTS = {"milestone-types.md", "plan-rules.md", "execution.md", "final-review.md"}
+# strategy.md is read up front only by create-strategy (0.17.0).
+PDD_PARTS = ["milestone-types.md", "plan-rules.md", "execution.md", "final-review.md", "strategy.md"]
 PDD_PART_LOADS = {
+    "create-strategy": {"strategy.md"},
     "create-plan": {"milestone-types.md", "plan-rules.md"},
     "create-api-contract": {"plan-rules.md"},
     "create-implementation-plan": {"milestone-types.md", "execution.md"},
@@ -770,8 +775,8 @@ PDD_PART_LOADS = {
     "implement-approved-plan": {"execution.md"},
     "refactor-code": {"execution.md"},
     "prepare-pr": {"execution.md"},
-    "review-code": set(PDD_PARTS),
-    "review-production-readiness": set(PDD_PARTS),
+    "review-code": PDD_REVIEW_PARTS,
+    "review-production-readiness": PDD_REVIEW_PARTS,
 }
 SECTION_HEADING = re.compile(r"^#{2,3} .+$", re.MULTILINE)
 
@@ -857,6 +862,32 @@ def validate_plugin_hooks(root: Path, errors: list[str]) -> None:
         errors.append(f"{PLUGIN_HOOKS_FILE}: no PreToolUse hook runs plan_scope_guard.py")
 
 
+# 0.17.0 (brief F S11): Copilot runs the same guard. Its hook file is named by the
+# plugin manifest and also works from a project's own .github/hooks/.
+COPILOT_HOOKS_FILE = ".github/hooks/hooks.json"
+GUARD_COPIES = (".github/hooks/plan_scope_guard.py", f"{PLUGIN_ROOT}/hooks/plan_scope_guard.py")
+
+
+def validate_copilot_hooks(root: Path, errors: list[str]) -> None:
+    manifest = _load_json(root, COPILOT_PLUGIN_MANIFEST, errors)
+    if manifest is not None and manifest.get("hooks") != COPILOT_HOOKS_FILE:
+        errors.append(f"{COPILOT_PLUGIN_MANIFEST}: 'hooks' must name {COPILOT_HOOKS_FILE}")
+    copies = [root / rel for rel in GUARD_COPIES]
+    if not all(path.is_file() for path in copies) or copies[0].read_bytes() != copies[1].read_bytes():
+        errors.append(f"plan scope guard: {GUARD_COPIES[0]} and {GUARD_COPIES[1]} must exist and be identical")
+    data = _load_json(root, COPILOT_HOOKS_FILE, errors)
+    if data is None:
+        return
+    entries = (data.get("hooks") or {}).get("preToolUse") or []
+    guards = [e for e in entries if all(GUARD_COPIES[0] in e.get(shell, "") for shell in ("bash", "powershell"))]
+    if not guards:
+        errors.append(f"{COPILOT_HOOKS_FILE}: no preToolUse hook runs the plan scope guard in both bash and powershell")
+    for entry in guards:
+        missing = {"create", "edit", "apply_patch"} - set(entry.get("matcher", "").split("|"))
+        if missing:
+            errors.append(f"{COPILOT_HOOKS_FILE}: plan scope guard matcher misses {sorted(missing)}")
+
+
 # The fixed Command Routing section (brief E C29) is the only text a new chat
 # always loads that points requests at the commands. Every command it names
 # must exist in both tools, and it must list open Final Reviews (C36).
@@ -937,8 +968,63 @@ RUN_DEFECT_TOKENS = {
 }
 
 
+# 0.17.0 (brief F): lighter documents that keep every review, a plain go, and a
+# point where work stops, required in both tools.
+LIGHTER_WORK_TOKENS = {
+    "command:prepare-pr": [
+        "Save the digest in `PR-Draft.digest` next to the draft",
+        "or no digest is recorded, do stop 1 again and stop",
+    ],
+    "command:implement-approved-plan": ["remove exactly the listed names"],
+    "command:generate-tests": ["remove exactly the listed names"],
+    "command:refactor-code": ["remove exactly the listed names"],
+    "skills/implementation-planning/SKILL.md": ["**Removed code.**", "is still shown in full"],
+    "skills/code-review/SKILL.md": ["Not part of this work"],
+    "skills/prompt-driven-development/SKILL.md": [
+        "## When Work Stops",
+        "Only a High one is put to the user as a question",
+    ],
+    "skills/prompt-driven-development/milestone-types.md": [
+        "**Grouped small changes.**",
+        "Grouping never merges RED and GREEN and removes no approval",
+    ],
+    "skills/prompt-driven-development/execution.md": ["**Sections that do not apply.**"],
+    "skills/prompt-driven-development/templates/requirements.md": ["<!-- Always keep: Goal; Status;"],
+    "skills/prompt-driven-development/templates/Plan.md": ["<!-- Always keep: Status; Objective;"],
+    "skills/prompt-driven-development/templates/Implementation-Plan.md": ["<!-- Always keep: Milestone; Milestone Type;"],
+}
+
+
+# 0.17.0 (brief F S1-S6): large requests as several reviewed, parallel work items.
+STRATEGY_TOKENS = {
+    "command:create-strategy": ["Do not approve the strategy yourself.", "`prompt-driven-development` Starting Parallel Work"],
+    "command:prepare-pr": ["**Documents-only run.**", "Any other changed file stops it"],
+    "command:capture-requirements": ["`requirements-analysis` Size Check"],
+    "skills/requirements-analysis/SKILL.md": ["## Size Check", "more than about 15 requirements"],
+    "skills/prompt-driven-development/strategy.md": [
+        "Every requirement is owned by exactly one work item",
+        "Only the user approves it",
+        "The strategy stores no progress status.",
+        "Create nothing before the user says which work items to start.",
+        "Never use `--force` and never delete a branch.",
+    ],
+}
+
+
 def validate_run_defects(root: Path, errors: list[str]) -> None:
-    for key, tokens in RUN_DEFECT_TOKENS.items():
+    _require_tokens(root, errors, RUN_DEFECT_TOKENS, "run-defect")
+
+
+def validate_lighter_work(root: Path, errors: list[str]) -> None:
+    _require_tokens(root, errors, LIGHTER_WORK_TOKENS, "lighter-work")
+
+
+def validate_strategy(root: Path, errors: list[str]) -> None:
+    _require_tokens(root, errors, STRATEGY_TOKENS, "strategy")
+
+
+def _require_tokens(root: Path, errors: list[str], required: dict[str, list[str]], kind: str) -> None:
+    for key, tokens in required.items():
         if key.startswith("command:"):
             name = key.removeprefix("command:")
             rels = [f"{env_rel}/{pattern.format(name=name)}" for env_rel, pattern in COMMAND_ENVIRONMENTS.items()]
@@ -951,7 +1037,7 @@ def validate_run_defects(root: Path, errors: list[str]) -> None:
             text = path.read_text(encoding="utf-8")
             for token in tokens:
                 if token not in text:
-                    errors.append(f"{rel}: missing run-defect rule '{token}'")
+                    errors.append(f"{rel}: missing {kind} rule '{token}'")
 
 
 def validate_review_rule_ids(root: Path, errors: list[str]) -> None:
@@ -996,7 +1082,10 @@ VALIDATORS = [
     validate_no_code_change_bypass,
     validate_review_rule_ids,
     validate_run_defects,
+    validate_lighter_work,
+    validate_strategy,
     validate_plugin_hooks,
+    validate_copilot_hooks,
     validate_command_routing,
     validate_real_verification,
     validate_pdd_skill_parts,

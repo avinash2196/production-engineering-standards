@@ -8,11 +8,17 @@ Apply `requirements-analysis` and `prompt-driven-development`.
 
 Work item: operate only on the work-item folder the user names (`prompt-driven-development` Work-Item Folders). If no work item is named, ask and stop.
 
+When the instruction file for the tool in use (`CLAUDE.md`, or `.github/copilot-instructions.md` in Copilot) is missing or has no Command Routing section, say so in one line of the report and name `setup-claude-instructions` or `setup-copilot-instructions`. It does not block.
+
 Act as a requirements analyst and capture only the requirements explicitly provided by the user or confirmed by repository evidence.
 
 If a material unresolved decision exists, ask focused clarification questions and stop. Do not create or finalize the requirements artifact until the blocking questions are resolved.
 
 Inspect the repository before stating any repository fact or asking any question. Apply `requirements-analysis` Requirements Capture.
+
+Apply the `requirements-analysis` Size Check first. When the request is too large, show the split, write nothing, and end the report with `Next:` naming `create-strategy <strategy>`, or the user's word to keep one work item.
+
+For a work item of a strategy, apply `prompt-driven-development` Work Item of a Strategy before asking anything.
 
 Ask the `requirements-analysis` Business Intent questions first, in the same round as any other clarification: every point the brief, the repository, and the product-level requirements do not answer. Record the answers in Business Context and Scenarios.
 

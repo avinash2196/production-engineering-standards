@@ -32,9 +32,9 @@ Only a RED milestone may end with a failing check, and only with valid RED evide
 
 ### Fix Work Items
 
-A defect found after a work item's Plan is approved or its Final Review is done, or a Final Review finding the user accepted, is fixed as its own work item with the fewest milestones: `Decomposition: one pair, one plan` when the fix changes behavior (RED still proves the defect first), or `Decomposition: one milestone` when it is OTHER. Its requirements are short: the defect, the expected behavior, and how to reproduce it, plus the quick-path line or the Diagnosis (`requirements-analysis` Diagnosis Before a Fix). Its Plan cites the diagnosed cause; a fix aimed at anything else stops and asks. Its Implementation Plan is the Review Summary, the exact diff, and the verification command. It still needs the user's approval at every gate; nothing is approved automatically because it is small.
+A defect found after a work item's Plan is approved or its Final Review is done, or a Final Review finding the user accepted, is fixed as its own work item with the fewest milestones: `Decomposition: one pair, one plan` when the fix changes behavior (RED still proves the defect first), or `Decomposition: one milestone` when it is OTHER. Its requirements are short: the defect, the expected behavior, and how to reproduce it, plus the quick-path line or the Diagnosis (`requirements-analysis` Diagnosis Before a Fix). Its Plan cites the diagnosed cause; a fix aimed at anything else stops and asks. Its Implementation Plan is the Review Summary, the exact diff, and the verification command. It still needs the user's approval at every gate; nothing is approved automatically because it is small. Its Final Review covers the fix and what it affects; it does not search the rest of the project again.
 
-**Out-of-scope notice.** When work comes from a finding, or was noticed during another work item, the report that proposes it says `Outside the scope of <work item>`, whether that work item can finish without it, and which approvals it adds: at least requirements, Plan, one Implementation Plan, the `prepare-pr` go, and the Final Review decision. The notice informs the user; it adds no approval of its own.
+**Out-of-scope notice.** When the user asks for work that comes from a finding, or a High problem noticed during another work item is put to the user (`SKILL.md` When Work Stops), the report says `Outside the scope of <work item>`, whether that work item can finish without it, and which approvals it adds: at least requirements, Plan, one Implementation Plan, the `prepare-pr` go, and the Final Review decision. The notice informs the user; it adds no approval of its own.
 
 ## Milestone Controls
 
@@ -48,12 +48,14 @@ Split into more milestones only for a stated reason, and record the decision in 
 
 - **separate engineering decision:** a part carries a material design decision the user should review and approve on its own, such as a schema or query design, a business rule, or an API mapping. A layer counts when it carries such a decision;
 - **size:** one Implementation Plan would be too large to review well as exact code;
-- **independent capabilities:** separate behaviors that can each be verified on their own;
+- **independent capabilities:** separate behaviors that can each be verified on their own; one that is delivered and useful alone is its own work item (`strategy.md` Split Levels);
 - **different risk:** a part, such as a data migration or a security change, needs its own gate;
 - **ordering:** one part must be verified before the next can be planned;
 - **different verification setup:** a part needs its own test infrastructure.
 
 **One pair, one plan (small changes).** When the pair changes no API/external contract and touches at most about 3 production or build files (test files do not count), the Plan may record `Decomposition: one pair, one plan`. The RED and GREEN milestones stay separate in `Plan.md`, each with its own Execution Status, but one Implementation Plan holds both, with a RED part and a GREEN part. The user approves it once. Execution runs in two verified steps: `generate-tests` applies the RED part and records valid RED; then `implement-approved-plan` applies the GREEN part. RED evidence is still required before any production change.
+
+**Grouped small changes.** Small changes of one kind (for example several fixes or documents) go in one milestone, or one RED and GREEN pair. Split them when they differ in kind, or when the Implementation Plan would pass about 500 lines. Removed code that is only listed does not count (`implementation-planning` Exact Code). Record `Grouped: <changes> — <why they are one kind>` under the Decomposition line. Grouping never merges RED and GREEN and removes no approval; the paired-plan limit above still applies.
 
 Never split mechanically: not one pair per class or file, and not one pair per layer by habit. A layer with no material decision of its own, such as a pass-through controller or a one-line mapping, stays in the milestone that needs it.
 

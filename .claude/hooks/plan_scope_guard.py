@@ -1,12 +1,18 @@
-"""Claude Code PreToolUse hook: keep file edits inside the active Implementation Plan.
+"""Claude Code and Copilot pre-tool hook: keep file edits inside the active Implementation Plan.
 
 The active plan is inferred from the repository: the one Implementation Plan
 under docs/.ai/<work-item>/ whose Human Review status records approval and not
-yet full execution. When exactly one such plan exists, an Edit, Write,
-MultiEdit, or NotebookEdit of a repository file outside its Files in Scope is
-blocked (exit code 2). Files under docs/.ai/ and files outside the repository
+yet full execution. When exactly one such plan exists, an edit of a repository
+file outside its Files in Scope is blocked. Files under docs/.ai/ and files outside the repository
 are always allowed. When no plan, several plans, or no file list is found, the
-hook allows the edit: it never guesses.
+hook allows the edit: it never guesses. An unexpected error warns and allows.
+
+The two tools differ in payload and answer:
+- Claude Code: `tool_input` names one file; exit code 2 blocks, 1 only warns.
+- Copilot: `toolArgs` names one file, or is a patch that names several; a JSON
+  decision blocks. Any other exit code than 0 would block every edit there.
+
+This file is identical in .github/hooks/ and .claude/hooks/.
 """
 
 from __future__ import annotations
@@ -18,6 +24,7 @@ from pathlib import Path
 
 PLAN_GLOB = "docs/.ai/*/*Implementation_Plan*.md"
 BACKTICK_PATH = re.compile(r"`([^`\s]+)`")
+PATCH_FILE = re.compile(r"^\*\*\* (?:(?:Add|Update|Delete) File|Move to): (.+?)[ \t\r]*$", re.MULTILINE)
 
 
 def _section(text: str, heading: str) -> str:
@@ -56,23 +63,35 @@ def repository_root(start: Path) -> Path | None:
     return None
 
 
+def edited_files(payload: dict) -> list[str]:
+    if "toolName" not in payload:
+        tool_input = payload.get("tool_input") or {}
+        target = tool_input.get("file_path") or tool_input.get("notebook_path")
+        return [target] if target else []
+    args = payload.get("toolArgs") or {}
+    if isinstance(args, str) and args.lstrip().startswith("{"):
+        args = json.loads(args)
+    if payload["toolName"] == "apply_patch":
+        return PATCH_FILE.findall(args if isinstance(args, str) else str(args.get("input") or ""))
+    return [args["path"]] if args.get("path") else []
+
+
+def repository_path(target: str, cwd: Path, root: Path) -> str | None:
+    """The path inside the repository, or None when the plan does not govern the file."""
+    try:
+        rel = (cwd / target).resolve().relative_to(root).as_posix()
+    except ValueError:
+        return None
+    return None if rel.startswith("docs/.ai/") else rel
+
+
 def decide(payload: dict) -> tuple[bool, str]:
-    tool_input = payload.get("tool_input") or {}
-    target = tool_input.get("file_path") or tool_input.get("notebook_path")
-    if not target:
-        return True, ""
     cwd = Path(payload.get("cwd") or ".").resolve()
     root = repository_root(cwd)
     if root is None:
         return True, ""
-    target_path = Path(target)
-    if not target_path.is_absolute():
-        target_path = cwd / target_path
-    try:
-        rel = target_path.resolve().relative_to(root).as_posix()
-    except ValueError:
-        return True, ""
-    if rel.startswith("docs/.ai/"):
+    files = [rel for rel in (repository_path(f, cwd, root) for f in edited_files(payload)) if rel]
+    if not files:
         return True, ""
 
     active = [p for p in sorted(root.glob(PLAN_GLOB)) if is_active(p.read_text(encoding="utf-8", errors="replace"))]
@@ -82,11 +101,13 @@ def decide(payload: dict) -> tuple[bool, str]:
     scope = files_in_scope(plan.read_text(encoding="utf-8", errors="replace"))
     if not scope:
         return True, ""
-    if rel in scope or any(entry.endswith("/") and rel.startswith(entry) for entry in scope):
+    folders = tuple(entry for entry in scope if entry.endswith("/"))
+    outside = [rel for rel in files if rel not in scope and not rel.startswith(folders)]
+    if not outside:
         return True, ""
     plan_rel = plan.relative_to(root).as_posix()
     return False, (
-        f"Blocked by production-engineering-standards: {rel} is not in the Files in Scope of "
+        f"Blocked by production-engineering-standards: {', '.join(outside)} is not in the Files in Scope of "
         f"{plan_rel}, the one approved Implementation Plan not yet executed. "
         "Do not edit it. Stop and tell the user; a change outside the plan needs an amended "
         "or new Implementation Plan approved by the user."
@@ -94,12 +115,18 @@ def decide(payload: dict) -> tuple[bool, str]:
 
 
 def main() -> int:
+    copilot = False
     try:
-        payload = json.load(sys.stdin)
-    except (json.JSONDecodeError, ValueError):
-        return 0
-    allowed, reason = decide(payload)
+        payload = json.loads(sys.stdin.buffer.read().decode("utf-8-sig"))
+        copilot = "toolName" in payload
+        allowed, reason = decide(payload)
+    except Exception as error:  # a defect here must never stop all editing
+        print(f"production-engineering-standards: the plan scope guard failed ({error!r}); the edit is allowed.", file=sys.stderr)
+        return 0 if copilot else 1
     if allowed:
+        return 0
+    if copilot:
+        print(json.dumps({"permissionDecision": "deny", "permissionDecisionReason": reason}))
         return 0
     print(reason, file=sys.stderr)
     return 2

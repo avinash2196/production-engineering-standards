@@ -90,7 +90,8 @@ Use the `production-engineering-standards` commands for PDD work, each with the 
 | The request is | Route |
 | --- | --- |
 | New work, or a change to behavior | `capture-requirements <work-item>`, then each report's `Next:` line. |
-| Continuing work | First list the `docs/.ai/*/Plan.md` files with Pending milestones, and the `docs/.ai/*/Final-Review.md` files whose User Decision is empty, and ask which work item this is. Then run the command for that work item's next step. When a milestone is `Waiting` for a manual check, that is `implement-approved-plan <work-item> <milestone> result: "…"`. |
+| A large request: separate services, libraries, repositories, or capabilities, or more than about 15 requirements | `create-strategy <strategy>`, then `create-strategy <strategy> start` to run ready work items in parallel. |
+| Continuing work | First list the `docs/.ai/*/Plan.md` files with Pending milestones, and the `docs/.ai/*/Final-Review.md` files whose User Decision is empty, and ask which work item this is. Then run the command for that work item's next step. When a milestone is `Waiting` for a manual check, that is `implement-approved-plan <work-item> <milestone> result: "…"`. For an open strategy (`docs/.ai/strategies/*/Strategy.md`), `create-strategy <strategy> start` shows what is ready, waiting, running, or done. |
 | A defect in finished work, or an accepted Final Review finding | A fix work item with the fewest milestones: a RED and GREEN pair in one plan when behavior changes, otherwise one OTHER milestone. Run `capture-requirements <fix-work-item>` with the defect, the expected behavior, and how to reproduce it. |
 | Review, readiness, architecture | `review-code`, `review-production-readiness`, `review-architecture`. |
 | Commit and pull request | `prepare-pr <work-item>` after a finished milestone; `prepare-pr` with no work item for work done outside PDD. |
@@ -109,6 +110,7 @@ Never write your own requirements, Plan, Implementation Plan, or approval in pla
 * Work items: each piece of work (new project or enhancement) has its own folder `docs/.ai/<work-item>/`; PDD commands take the work item as an argument
 * Requirements: `docs/.ai/<work-item>/requirements.md` (optional product-level `docs/requirements.md` is read-only context)
 * Plan: `docs/.ai/<work-item>/Plan.md`
+* Strategy (large requests only): `docs/.ai/strategies/<strategy>/Strategy.md`
 * API / External Contract: `docs/.ai/<work-item>/<contract file, e.g. API-Contract.md>` (when applicable)
 * Implementation Plans: `docs/.ai/<work-item>/NNN_Implementation_Plan_<Milestone>.md`
 

@@ -24,6 +24,8 @@ copilot plugin marketplace add avinash2196/production-engineering-standards
 copilot plugin install production-engineering-standards@pes-marketplace
 ```
 
+In both tools, the plugin also blocks a file edit outside the approved Implementation Plan's Files in Scope. This needs Python 3.8 or later. If you copy the `.github/` folder into a project instead of installing the plugin, Copilot runs the hook from `.github/hooks/` once you trust the folder.
+
 In Copilot, start a new chat for each planning, execution, or review command. Copilot runs these commands inline, so a new chat keeps the earlier conversation out of them. Claude Code gives them a fresh context on its own, but its main chat still grows with each report and approval, so start a new chat after the requirements are approved and after each executed GREEN, OTHER, or REFACTOR milestone. The report's `Next:` line then gives the command to paste into the new chat. The artifacts in `docs/.ai/<work-item>/` hold all the state, so nothing is lost.
 
 To pick up a new release, update the marketplace and then the plugin:
@@ -66,6 +68,7 @@ docs/.ai/<work-item>/Plan.md
 docs/.ai/<work-item>/<API-or-external-contract>.md  # when applicable
 docs/.ai/<work-item>/NNN_Implementation_Plan_<Milestone>.md
 docs/.ai/<work-item>/Final-Review.md
+docs/.ai/strategies/<strategy>/Strategy.md          # large requests only
 ```
 
 Those files describe the current application and current work. Every piece of work — the initial build of a new project and each later enhancement or fix — gets its own `docs/.ai/<work-item>/` folder, and every PDD command takes the work item as an argument (for example `create-plan order-cancellation`). See the `prompt-driven-development` skill's Work-Item Folders.
@@ -161,7 +164,7 @@ Examples:
 
 ## 5. Start a New PDD Work Item
 
-For a new application or a change whose requirements are not yet captured (after step 3):
+For a new application or a change whose requirements are not yet captured (after step 3; for a large request, start with section 13):
 
 1. `/capture-requirements <work-item>`
 2. resolve all material ambiguity
@@ -234,7 +237,7 @@ For an optional REFACTOR milestone (only when justified):
 3. `/refactor-code`
 4. verify the system remains GREEN
 
-Run this flow once per milestone, in the sequence `Plan.md` defines — for example FOUNDATION → RED → GREEN → optional REFACTOR for one capability, or Persistence RED → Persistence GREEN → Service RED → Service GREEN → ... across several. After each GREEN milestone, and after each single FOUNDATION, OTHER, or REFACTOR milestone, run `/prepare-pr <work-item>`. It reviews the diff against the executed plans, runs the full suite once unless a full run is recorded for the current commit, and saves a draft of the commit message, PR title, and PR body; it writes nothing else. When you are satisfied, say go, and that text is published unchanged: `/prepare-pr <work-item> go <digest>` commits exactly the reviewed files with `docs/.ai/<work-item>/`, records the commit in `Plan.md`, and opens a draft pull request. It never merges. Run `/prepare-pr` with no work item for work done outside PDD. After every milestone for the feature is complete, proceed to Final Review.
+Run this flow once per milestone, in the sequence `Plan.md` defines — for example FOUNDATION → RED → GREEN → optional REFACTOR for one capability, or Persistence RED → Persistence GREEN → Service RED → Service GREEN → ... across several. After each GREEN milestone, and after each single FOUNDATION, OTHER, or REFACTOR milestone, run `/prepare-pr <work-item>`. It reviews the diff against the executed plans, runs the full suite once unless a full run is recorded for the current commit, and saves a draft of the commit message, PR title, and PR body; it writes nothing else. When you are satisfied, say go, and that text is published unchanged: `/prepare-pr <work-item> go` checks that nothing changed since the review, commits exactly the reviewed files with `docs/.ai/<work-item>/`, records the commit in `Plan.md`, and opens a draft pull request. It never merges. Run `/prepare-pr` with no work item for work done outside PDD. After every milestone for the feature is complete, proceed to Final Review.
 
 The important control is not the command names.
 
@@ -391,3 +394,21 @@ PYTHONDONTWRITEBYTECODE=1 python tooling/scripts/validate_repository.py
 Repository validation confirms the customization structure itself.
 
 Application-specific behavior must still be validated inside the adopting application.
+
+## 13. Run a Large Request as Several Work Items
+
+`/capture-requirements` checks the size first. When the request is too large for one work item, it stops, shows a split, and names `/create-strategy`. You may still keep one work item.
+
+1. `/create-strategy <strategy>` asks about boundaries, order, and shared architecture decisions, and writes `Strategy.md`.
+2. You review and approve it. No work item starts before that.
+3. `/prepare-pr strategy <strategy>` drafts a documents-only pull request. You say go and merge it, so every session starts from the same text.
+4. `/create-strategy <strategy> start` shows each work item as ready, waiting, running, or done. On your word it creates a branch and a worktree next to the repository for each ready one, and gives the command to paste.
+5. Open one chat per worktree and run the normal flow there. Independent work items run in parallel. Copilot also needs a new chat for each later command, as always.
+6. When a shared contract is approved, `/prepare-pr <work-item>` publishes it the same way. After you merge it, its consumers become ready.
+7. When the parts talk to each other, a last integration work item tests them together.
+
+New worktrees do not contain local files such as `.env`, or installed packages. Every review and approval of a normal work item stays.
+
+## 14. When Does the Work Stop?
+
+A work item is finished when its approved acceptance criteria are met and you have decided on its Final Review. Problems that existed before are listed in one line each under "Not part of this work". Only a High one is put to you as a question. The commands propose no other new work; start a new work item when you want one.

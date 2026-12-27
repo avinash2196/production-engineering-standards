@@ -34,6 +34,14 @@ When writing or updating a requirements artifact:
 - **Check provenance before finalizing.** Confirm that every item has a source, every derived consequence was confirmed, every repository citation was verified against the current repository during this capture, and that no statement about the artifact as a whole (for example "nothing was inferred") is made unless it was checked.
 - **Check consistency before finalizing.** No two statements contradict each other, including product-level statements this work item relies on. Report each contradiction as a material unresolved decision.
 
+## Size Check
+
+Check this before any other question. A request is too large for one work item when it holds separate services, libraries, or repositories, or independently deliverable capabilities, or more than about 15 requirements. Then stop, show the proposed split with the reason for each part, and route it to `create-strategy`.
+
+- The user may keep one work item. Record that answer in the Clarification Log and continue.
+- Several small fixes in one repository are one work item, however many there are, unless another reason above applies.
+- Skip the check for a work item that an approved strategy lists.
+
 ## Business Intent
 
 Ask about the business before the technical scope, in the same single round. For each point below that the brief, the repository, and the product-level `docs/requirements.md` do not answer, ask:
@@ -99,7 +107,7 @@ When the requirements do not state them and neither the repository nor the produ
 Rules:
 
 - Record an answer only when the user gave it or repository evidence establishes it. Never answer a characteristic on the user's behalf, and never add characteristics beyond the list above.
-- Ask only what applies to this system, in one round together with any other clarification questions. For an enhancement, ask only about characteristics the work item could change or depends on.
+- Ask only what applies to this system, in one round together with any other clarification questions. For an enhancement, ask only about characteristics the work item could change or depends on. A characteristic the work item cannot change gets no row; when none applies, the section is left out and named (`prompt-driven-development` Sections that do not apply).
 - Deployment topology and consistency/concurrency are material: while unanswered, they block planning.
 - For the others, "not required for this work item" is a valid answer. Record it explicitly as not required, never as a silent default. "Not required" means no milestone must deliver it; it is not an exclusion. Record a capability as excluded — must not be introduced — only when the user or an approved artifact excludes it.
 - Record every answer in the work item's requirements (Recording Resolved Decisions). Operational requirements are then owned by milestones like any other requirement; `architecture-design`, `distributed-systems`, `observability`, and `resilience-and-degradation` apply when a recorded requirement calls for them.
