@@ -105,7 +105,7 @@ This is a 0.x release. Rules and templates may still change between minor versio
 - **Contracts.** The contract template covers HTTP, message or stream (for example WebSocket or events), and RPC interfaces. Only the HTTP form has been used in a full run so far.
 - **Approvals.** Only you approve, one artifact at a time, and the approval is written into the artifact. Delegated or blanket approval ("approve everything on my behalf") is not accepted.
 - **Fresh context.** In Claude Code, commands that work from artifacts run in a fresh context with their role agent (`context: fork`, bound to the namespaced agent such as `production-engineering-standards:planner`; drop-in use falls back to `general-purpose`). In Copilot they run inline in the main conversation, because Copilot CLI subagents cannot yet write files. In Copilot, start a new chat for each planning, execution, or review command. In both tools, start a new chat after the requirements are approved and after each executed GREEN, OTHER, or REFACTOR milestone, so a long work item never runs in one growing conversation.
-- **Guidance, not enforcement.** Commands rely on the model following the written rules. Only the checks in `tooling/` can fail, plus one Claude Code hook: while exactly one approved Implementation Plan is not yet executed, an Edit or Write to a file outside its Files in Scope (and outside `docs/.ai/`) is blocked. The hook needs Python on the machine; without it, it warns and allows the edit. It does not see edits made through shell commands, and Copilot has no hook, so `prepare-pr` checks the diff against the plan in both tools. Review every artifact before you approve it.
+- **Guidance, not enforcement.** Commands rely on the model following the written rules. Only the checks in `tooling/` can fail, plus one hook in each tool: while exactly one approved Implementation Plan is not yet executed, a file edit outside its Files in Scope (and outside `docs/.ai/`) is blocked in Claude Code and in Copilot. The hook needs Python 3.8 or later on the machine; without it, it warns and allows the edit. It does not see edits made through shell commands, so `prepare-pr` checks the diff against the plan in both tools. The Copilot hook was checked in Copilot CLI, not yet in VS Code. Copilot in the cloud reads hooks only from the project's own `.github/hooks/`. Review every artifact before you approve it.
 
 Known gaps and how they were found are recorded in [docs/history](docs/history/).
 
@@ -126,6 +126,7 @@ Known gaps and how they were found are recorded in [docs/history](docs/history/)
   agents/                  Responsibility-focused custom agents (GitHub Copilot format)
   skills/                  Domain knowledge + reusable engineering capabilities
   prompts/                 Explicit reusable workflow entry points
+  hooks/                   Copilot hook: blocks an edit outside the active Implementation Plan
   workflows/               Repository validation CI
 
 .claude/                   Drop-in project configuration AND the installable plugin root
