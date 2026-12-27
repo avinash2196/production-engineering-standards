@@ -1,6 +1,6 @@
 # PDD Gap Fixes — November 2026 (batch F): large work, several work items, smaller skills
 
-Status: S7 shipped as 0.16.1. S1–S6 and S8–S10 target 0.17.0; Q1–Q13 are answered. The 0.17.0 change plan below was approved and applied on 2026-12-26; trial pending. S8 and S9 were added on 2026-12-26 at the user's request, and S10 (a point to stop) the same day.
+Status: S7 shipped as 0.16.1. S1–S6 and S8–S11 target 0.17.0; Q1–Q13 are answered. The 0.17.0 change plan below was approved and applied on 2026-12-26; trial pending. S8 and S9 were added on 2026-12-26 at the user's request, and S10 (a point to stop) the same day. S11 (a Copilot scope guard) was reported, approved and applied on 2026-12-27.
 
 ## Why this brief
 
