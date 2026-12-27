@@ -48,7 +48,7 @@ Split into more milestones only for a stated reason, and record the decision in 
 
 - **separate engineering decision:** a part carries a material design decision the user should review and approve on its own, such as a schema or query design, a business rule, or an API mapping. A layer counts when it carries such a decision;
 - **size:** one Implementation Plan would be too large to review well as exact code;
-- **independent capabilities:** separate behaviors that can each be verified on their own;
+- **independent capabilities:** separate behaviors that can each be verified on their own; one that is delivered and useful alone is its own work item (`strategy.md` Split Levels);
 - **different risk:** a part, such as a data migration or a security change, needs its own gate;
 - **ordering:** one part must be verified before the next can be planned;
 - **different verification setup:** a part needs its own test infrastructure.

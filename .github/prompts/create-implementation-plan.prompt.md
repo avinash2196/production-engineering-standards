@@ -30,6 +30,8 @@ Before planning:
 6. confirm the milestone's Execution Status is Pending and no approved, unexecuted Implementation Plan already exists for it; when an earlier Implementation Plan for it stopped at a blocker, read that plan and the blocker evidence, and plan from the revised, approved Plan;
 7. read the product-level `docs/requirements.md` when it exists, as read-only context.
 
+When the requirements name a strategy, apply `prompt-driven-development` Work Item of a Strategy.
+
 List every document read, with its approval status, under Authoritative References.
 
 Create exactly one:

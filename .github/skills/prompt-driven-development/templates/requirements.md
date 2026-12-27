@@ -10,6 +10,7 @@ Every item ends with one source label:
 - `[User: brief]` or `[User: Qn]` — stated by the user, in the brief or in the answer to clarification question n (see Clarification Log).
 - `[Repo: <path>:<line>]` — established by inspecting the current repository during this capture.
 - `[Artifact: <work-item>/<file> <ID>]` — an approved requirement of another work item that this work item explicitly depends on; quote it, do not extend it.
+- `[Artifact: <repository>/strategies/<strategy>/Strategy.md <ID>]` — a requirement or decision of this work item's strategy; name the commit once under Business Context.
 - `[Derived from <sources> — confirmed Qn]` — a consequence derived from other items; recorded only after the user confirmed it.
 - `[Left to <phase> — non-blocking]` — valid only in Non-Blocking Decisions.
 

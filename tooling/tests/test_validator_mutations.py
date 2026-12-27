@@ -521,6 +521,22 @@ class PluginHooksTest(ValidatorMutationTestCase):
         )
         self.assert_error_containing("missing lighter-work rule '## When Work Stops'")
 
+    def test_missing_strategy_command_in_one_tool_fails(self):
+        (self.repo / ".claude/commands/create-strategy.md").unlink()
+        self.assert_error_containing("missing required PDD command 'create-strategy'")
+
+    def test_missing_strategy_part_fails(self):
+        (self.repo / ".github/skills/prompt-driven-development/strategy.md").unlink()
+        self.assert_error_containing("strategy.md: missing PDD skill part")
+
+    def test_strategy_approval_rule_removed_fails(self):
+        self._replace(
+            ".claude/skills/prompt-driven-development/strategy.md",
+            "Only the user approves it",
+            "It is approved",
+        )
+        self.assert_error_containing("missing strategy rule 'Only the user approves it'")
+
     def test_missing_pdd_part_fails(self):
         (self.repo / ".github/skills/prompt-driven-development/plan-rules.md").unlink()
         self.assert_error_containing("plan-rules.md: missing PDD skill part")
